@@ -43,8 +43,13 @@ const external = project.link.startsWith('http');
 
       let currentIndex = 0;
       let timer = 0;
+      let inView = false;
 
       const step = () => {
+        if (!slider.isConnected) {
+          stop();
+          return;
+        }
         images[currentIndex].classList.remove('opacity-100', 'z-0');
         images[currentIndex].classList.add('opacity-0', 'z-[-1]');
         currentIndex = (currentIndex + 1) % images.length;
@@ -53,18 +58,33 @@ const external = project.link.startsWith('http');
       };
 
       const start = () => {
-        if (!timer && !document.hidden) timer = window.setInterval(step, 3500);
+        if (!timer && inView && !document.hidden) {
+          timer = window.setInterval(step, 3500);
+        }
       };
+
       const stop = () => {
         clearInterval(timer);
         timer = 0;
       };
 
       const io = new IntersectionObserver((entries) => {
-        entries[0]?.isIntersecting ? start() : stop();
+        inView = entries[0]?.isIntersecting ?? false;
+        if (inView) {
+          start();
+        } else {
+          stop();
+        }
       });
       io.observe(slider);
-      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          stop();
+        } else {
+          start();
+        }
+      });
     });
   }
   initSliders();
