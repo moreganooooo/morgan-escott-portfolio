@@ -19,7 +19,7 @@ const fromSiteRoot = (url: string) => /^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url) ?
 </div>
 <section id="about" class="about band">
   <div class="wrap about-grid">
-    <div class="portrait"><img src={fromSiteRoot(photoUrl)} alt={name} loading="lazy" onerror="this.onerror=null;this.src='/placeholder.jpeg';" /></div>
+    <div class="portrait"><img src={fromSiteRoot(photoUrl)} alt={name} width="432" height="432" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='/placeholder.jpeg';" /></div>
     <div>
       <p class="kicker">About Morgan</p>
       <h2>Copy with heart.<br /><em>Strategy with style.</em></h2>
