@@ -1,4 +1,8 @@
 /** @type {import('stylelint').Config} */
 export default {
   extends: ['stylelint-config-recommended'],
+  rules: {
+    'no-duplicate-selectors': null,
+    'no-descending-specificity': null,
+  },
 };
