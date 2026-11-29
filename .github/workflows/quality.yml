@@ -58,4 +58,6 @@ jobs:
         run: npx --no-install stylelint "src/**/*.css"
 
       - name: Build production site
-        run: npm run build
+        run: |
+          npx --no-install tinacms build --local
+          npx --no-install astro build
