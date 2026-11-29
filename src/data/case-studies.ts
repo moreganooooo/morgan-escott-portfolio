@@ -94,7 +94,7 @@ export const caseStudies = {
     ],
     highlights: ["Volunteer profiles and newsletter features", "Human-interest editorial writing", "Mission-driven storytelling"],
     link: null
-  }
+  },
   "district-targeting": {
       title: "Making local credibility do the talking",
       kicker: "Treering · District Strategy",
