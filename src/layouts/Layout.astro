@@ -4,8 +4,19 @@ import displayFont from '@fontsource-variable/space-grotesk/files/space-grotesk-
 import '@fontsource-variable/inter/index.css';
 import '../styles/global.css';
 import Nav from '../components/nav.astro';
-interface Props { title: string; landing?: boolean }
-const { title, landing = false } = Astro.props;
+
+interface Props {
+  title: string;
+  description?: string;
+  landing?: boolean;
+}
+
+const {
+  title,
+  description = 'Creative marketing strategist with 10+ years building lifecycle email campaigns, content systems, and sales enablement infrastructure.',
+  landing = false,
+} = Astro.props;
+
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 ---
 <!doctype html>
@@ -14,6 +25,11 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#5e1b5a" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL.href} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL.href} />

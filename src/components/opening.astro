@@ -12,55 +12,104 @@
   const video = intro.querySelector('video')!;
   const control = intro.querySelector('button')!;
   const preference = matchMedia('(prefers-reduced-motion: reduce)');
-  const connection = 'connection' in navigator ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection : undefined;
+  const connection = 'connection' in navigator
+    ? (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
+    : undefined;
+
+  type VideoWithVFC = HTMLVideoElement & {
+    requestVideoFrameCallback?: (cb: () => void) => number;
+    cancelVideoFrameCallback?: (id: number) => void;
+  };
+  const v = video as VideoWithVFC;
+
   let frame = 0;
+  let vfcId = 0;
   let stallTimer = 0;
+  let releaseTimer = 0;
   let pausedByVisitor = false;
   let settled = false;
 
-  // Smoothstep gives every fade a gentle start and finish on the film's own clock.
+  // Cache last written values so we only touch the DOM when values actually change.
+  const prev = { title: '', film: '', texture: '', marker: '', arrow: '' };
+
   function fade(time: number, start: number, end: number) {
-    const x = Math.max(0, Math.min(1, (time - start) / (end - start)));
+    if (time <= start) return 0;
+    if (time >= end) return 1;
+    const x = (time - start) / (end - start);
     return x * x * (3 - 2 * x);
   }
+
+  function setVar(key: keyof typeof prev, prop: string, val: number) {
+    const rounded = val.toFixed(3);
+    if (prev[key] !== rounded) {
+      prev[key] = rounded;
+      intro.style.setProperty(prop, rounded);
+    }
+  }
+
   function draw() {
     const time = video.currentTime;
-    intro.style.setProperty('--title-alpha', String(fade(time, 2, 6.2)));
-    intro.style.setProperty('--film-alpha', String(1 - fade(time, 18.5, 23.3)));
-    intro.style.setProperty('--texture-alpha', String(.3 * (fade(time, 18.5, 21.7) - fade(time, 21.7, 24))));
-    intro.style.setProperty('--marker-alpha', String(fade(time, 23, 24.45)));
-    intro.style.setProperty('--arrow-alpha', String(fade(time, 23.55, 25)));
+    setVar('title', '--title-alpha', fade(time, 2, 6.2));
+    setVar('film', '--film-alpha', 1 - fade(time, 18.5, 23.3));
+    setVar('texture', '--texture-alpha', 0.3 * (fade(time, 18.5, 21.7) - fade(time, 21.7, 24)));
+    setVar('marker', '--marker-alpha', fade(time, 23, 24.45));
+    setVar('arrow', '--arrow-alpha', fade(time, 23.55, 25));
+
     intro.classList.toggle('title-visible', time > 2);
     intro.classList.toggle('arrow-visible', time > 23.55);
   }
+
   function tick() {
+    if (settled || video.paused) return;
     draw();
-    if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
-      (video as HTMLVideoElement & { requestVideoFrameCallback: (callback: () => void) => number }).requestVideoFrameCallback(() => tick());
+    if (v.requestVideoFrameCallback) {
+      vfcId = v.requestVideoFrameCallback(tick);
     } else {
       frame = requestAnimationFrame(tick);
     }
   }
+
   function stopClock() {
     cancelAnimationFrame(frame);
+    if (vfcId && v.cancelVideoFrameCallback) {
+      v.cancelVideoFrameCallback(vfcId);
+      vfcId = 0;
+    }
     clearTimeout(stallTimer);
   }
+
   function finish() {
+    if (settled) return;
     settled = true;
     stopClock();
     intro.classList.add('intro-settled');
     video.pause();
     control.hidden = true;
+
+    // Release decoded video buffers from memory once the CSS opacity transition finishes.
+    releaseTimer = window.setTimeout(() => {
+      video.removeAttribute('src');
+      video.load();
+    }, 900);
   }
+
   function watchForPlayback() {
     clearTimeout(stallTimer);
     if (!document.hidden && !pausedByVisitor && !settled) {
       stallTimer = window.setTimeout(finish, 8000);
     }
   }
+
   function syncPlayback() {
     if (settled) return;
-    if (preference.matches || connection?.saveData || connection?.effectiveType === 'slow-2g' || connection?.effectiveType === '2g') return finish();
+    if (
+      preference.matches ||
+      connection?.saveData ||
+      connection?.effectiveType === 'slow-2g' ||
+      connection?.effectiveType === '2g'
+    ) {
+      return finish();
+    }
     if (document.hidden || pausedByVisitor) {
       stopClock();
       video.pause();
@@ -71,10 +120,11 @@
       video.src = useMedium ? video.dataset.srcMedium! : video.dataset.srcSmall!;
     }
     watchForPlayback();
-    video.play().catch(error => {
+    video.play().catch((error) => {
       if (error.name !== 'AbortError') finish();
     });
   }
+
   video.addEventListener('playing', () => {
     stopClock();
     if (settled || video.paused) return;
@@ -87,16 +137,20 @@
   video.addEventListener('seeked', draw);
   video.addEventListener('ended', finish);
   video.addEventListener('error', finish);
+
   control.addEventListener('click', () => {
     pausedByVisitor = !pausedByVisitor;
     control.textContent = pausedByVisitor ? 'Play intro' : 'Pause intro';
+    control.setAttribute('aria-pressed', String(pausedByVisitor));
     syncPlayback();
   });
+
   document.addEventListener('visibilitychange', syncPlayback);
   preference.addEventListener('change', syncPlayback);
-  window.addEventListener('resize', () => {
-    if (!settled && video.hasAttribute('src')) return;
-    syncPlayback();
-  }, { passive: true });
+  window.addEventListener('pagehide', () => {
+    stopClock();
+    clearTimeout(releaseTimer);
+  });
+
   syncPlayback();
 </script>

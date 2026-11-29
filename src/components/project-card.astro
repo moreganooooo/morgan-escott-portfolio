@@ -35,17 +35,36 @@ const external = project.link.startsWith('http');
 
 <script>
   function initSliders() {
-    document.querySelectorAll('.image-slider').forEach(slider => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll<HTMLElement>('.image-slider:not([data-slider-init])').forEach((slider) => {
       const images = slider.querySelectorAll('img');
-      if (images.length <= 1 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (images.length <= 1) return;
+      slider.dataset.sliderInit = 'true';
+
       let currentIndex = 0;
-      setInterval(() => {
+      let timer = 0;
+
+      const step = () => {
         images[currentIndex].classList.remove('opacity-100', 'z-0');
         images[currentIndex].classList.add('opacity-0', 'z-[-1]');
         currentIndex = (currentIndex + 1) % images.length;
         images[currentIndex].classList.remove('opacity-0', 'z-[-1]');
         images[currentIndex].classList.add('opacity-100', 'z-0');
-      }, 3500);
+      };
+
+      const start = () => {
+        if (!timer && !document.hidden) timer = window.setInterval(step, 3500);
+      };
+      const stop = () => {
+        clearInterval(timer);
+        timer = 0;
+      };
+
+      const io = new IntersectionObserver((entries) => {
+        entries[0]?.isIntersecting ? start() : stop();
+      });
+      io.observe(slider);
+      document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
     });
   }
   initSliders();

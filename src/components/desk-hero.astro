@@ -11,14 +11,52 @@ const headline = 'Lifecycle Campaigns → Email Marketing → Copy → Design �
   </div>
 </section>
 <script>
-  const hero = document.querySelector<HTMLElement>('.desk-hero')!;
+  const hero = document.querySelector<HTMLElement>('.desk-hero');
   const control = document.querySelector<HTMLButtonElement>('.nav-motion-control');
-  if (control) {
+  const marquee = document.querySelector<HTMLElement>('.about-marquee');
+  const marqueeToggle = marquee?.querySelector<HTMLButtonElement>('button');
+  const quoteStar = document.querySelector<HTMLElement>('.quote-star');
+  let userPausedAll = false;
+
+  function syncViewportAnimations() {
+    if (hero) {
+      const heroOffscreen = hero.dataset.inView === 'false';
+      hero.toggleAttribute('data-paused', userPausedAll || heroOffscreen || document.hidden);
+    }
+    if (quoteStar) {
+      const starOffscreen = quoteStar.dataset.inView === 'false';
+      quoteStar.style.animationPlayState = (userPausedAll || starOffscreen || document.hidden) ? 'paused' : 'running';
+    }
+    document.documentElement.toggleAttribute('data-motion-paused', userPausedAll || document.hidden);
+  }
+
+  if (hero || quoteStar) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        (entry.target as HTMLElement).dataset.inView = String(entry.isIntersecting);
+      }
+      syncViewportAnimations();
+    }, { rootMargin: '100px' });
+
+    if (hero) observer.observe(hero);
+    if (quoteStar) observer.observe(quoteStar);
+    document.addEventListener('visibilitychange', syncViewportAnimations);
+  }
+
+  if (control && hero) {
     control.hidden = false;
     control.addEventListener('click', () => {
-      const paused = hero.toggleAttribute('data-paused');
-      control.textContent = paused ? 'Play Animation' : 'Pause Animation';
-      control.setAttribute('aria-pressed', String(paused));
+      userPausedAll = !userPausedAll;
+      control.textContent = userPausedAll ? 'Play Animation' : 'Pause Animation';
+      control.setAttribute('aria-pressed', String(userPausedAll));
+      if (marquee && marqueeToggle) {
+        marquee.dataset.userPaused = String(userPausedAll);
+        marquee.toggleAttribute('data-paused', userPausedAll);
+        marqueeToggle.textContent = userPausedAll ? '▶' : 'Ⅱ';
+        marqueeToggle.setAttribute('aria-label', userPausedAll ? 'Play moving text' : 'Pause moving text');
+        marqueeToggle.setAttribute('aria-pressed', String(userPausedAll));
+      }
+      syncViewportAnimations();
     });
   }
 </script>

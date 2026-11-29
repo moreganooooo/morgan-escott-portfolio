@@ -7,22 +7,7 @@ interface ProfileData {
   resumeUrl: string; socials: Social[]; expertise?: string[];
 }
 
-const isApiLive = import.meta.env.PROD;
-const BASE_URL = import.meta.env.PUBLIC_API_BASE_URL;
-let data: ProfileData;
-if (isApiLive && BASE_URL) {
-  try {
-    const response = await fetch(`${BASE_URL}/home`);
-    if (!response.ok) throw new Error('Network response was not ok');
-    data = await response.json();
-  } catch (error) {
-    console.error("API Fetch failed, falling back to local profile data", error);
-    data = localData as ProfileData;
-  }
-} else {
-  data = localData as ProfileData;
-}
-
+const data: ProfileData = localData;
 const { name, photoUrl, introHtml, resumeUrl, socials } = data;
 const fromSiteRoot = (url: string) => /^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url) ? url : '/' + url;
 ---
@@ -67,19 +52,37 @@ const fromSiteRoot = (url: string) => /^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url) ?
   if (strip && toggle) {
     strip.dataset.playing = 'true';
     toggle.hidden = false;
+    let inView = true;
+
+    const syncMarquee = () => {
+      const userPaused = strip.dataset.userPaused === 'true';
+      strip.toggleAttribute('data-paused', userPaused || !inView || document.hidden);
+    };
+
+    const marqueeObserver = new IntersectionObserver((entries) => {
+      inView = entries[0]?.isIntersecting ?? true;
+      syncMarquee();
+    }, { rootMargin: '100px' });
+    marqueeObserver.observe(strip);
+
+    document.addEventListener('visibilitychange', syncMarquee);
+
     toggle.addEventListener('click', () => {
-      const paused = strip.toggleAttribute('data-paused');
-      toggle.textContent = paused ? '▶' : 'Ⅱ';
-      toggle.setAttribute('aria-label', paused ? 'Play moving text' : 'Pause moving text');
-      toggle.setAttribute('aria-pressed', String(paused));
+      const nextPaused = strip.dataset.userPaused !== 'true';
+      strip.dataset.userPaused = String(nextPaused);
+      toggle.textContent = nextPaused ? '▶' : 'Ⅱ';
+      toggle.setAttribute('aria-label', nextPaused ? 'Play moving text' : 'Pause moving text');
+      toggle.setAttribute('aria-pressed', String(nextPaused));
+      syncMarquee();
     });
   }
-  const reveal = new IntersectionObserver(entries => {
+
+  const reveal = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       entry.target.classList.add('revealed');
       reveal.unobserve(entry.target);
     }
   });
-  document.querySelectorAll('.results dd').forEach(number => reveal.observe(number));
+  document.querySelectorAll('.results dd').forEach((number) => reveal.observe(number));
 </script>

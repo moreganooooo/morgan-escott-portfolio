@@ -95,4 +95,26 @@ export const caseStudies = {
     highlights: ["Volunteer profiles and newsletter features", "Human-interest editorial writing", "Mission-driven storytelling"],
     link: null
   }
+  "district-targeting": {
+      title: "Making local credibility do the talking",
+      kicker: "Treering · District Strategy",
+      intro: "A district-focused campaign for McKinney ISD using nearby school proof and stakeholder-specific messaging.",
+      sections: [
+          ["Lead with familiar neighbors", "Placeholder — summarize how nearby school relationships built credibility."],
+          ["Tailor to each stakeholder", "Placeholder — summarize how messaging shifted across school and district roles."]
+        ],
+      highlights: ["Geo-targeted outreach", "Local social proof", "Stakeholder messaging"],
+      link: null
+  },
+    "mobile-strategy": {
+        title: "One brand, three mobile experiences",
+        kicker: "Waste Management · VML",
+        intro: "A mobile strategy concept designing distinct experiences—WM Mobile, Planet Recycle, and Free Trade—around separate customer mindsets.",
+        sections: [
+            ["Separate customer jobs to be done", "Placeholder — summarize the three audience mindsets."],
+            ["Connect each app to a clear goal", "Placeholder — summarize the cross-channel copy and business value."]
+        ],
+        highlights: ["Mobile strategy", "Consumer insight", "Cross-channel copy"],
+        link: null
+    },
 } as const;
