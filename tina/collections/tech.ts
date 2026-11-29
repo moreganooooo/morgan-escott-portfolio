@@ -29,7 +29,20 @@ export const TechCollection: Collection = {
           fields: [
             { name: "name", label: "Name", type: "string" },
             { name: "level", label: "Level (1=Beginner, 2=Proficient, 3=Expert)", type: "number" },
-            { name: "icon", label: "Icon (e.g. skill-icons:flutter-dark)", type: "string" },
+            { name: "icon", label: "Icon (e.g. mdi:cloud-outline)", type: "string" },
+            {
+              name: "roles",
+              label: "Relevant Categories",
+              type: "string",
+              list: true,
+              options: [
+                { value: "all", label: "All / General" },
+                { value: "sales-ops", label: "Sales Operations & CRM" },
+                { value: "marketing", label: "Marketing & Copywriting" },
+                { value: "creative", label: "Branding & Creative" },
+                { value: "admin", label: "Executive & Admin Support" },
+              ],
+            },
           ],
         },
       ],
