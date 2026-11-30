@@ -1,6 +1,5 @@
 <section id="intro" class="intro" aria-label="Introduction">
   <video muted playsinline preload="none" poster="/neon/ink-first-frame.webp" data-src-small="/neon/ink-small.mp4" data-src-medium="/neon/ink-medium.mp4" aria-hidden="true"></video>
-  <div class="ink-texture" aria-hidden="true"></div>
   <h1>Let’s<br /><span class="build-word">build</span><br />something<br /><span class="intro-last-line"><a class="beautiful-word" href="/home/">beautiful.</a><a class="enter" href="/home/" aria-label="Enter the portfolio"><span aria-hidden="true">→</span></a></span></h1>
   <div class="intro-controls">
     <a class="skip-intro" href="/home/">Skip intro</a>
@@ -30,7 +29,7 @@
   let settled = false;
 
   // Cache last written values so we only touch the DOM when values actually change.
-  const prev = { title: '', film: '', texture: '', marker: '', arrow: '' };
+  const prev = { title: '', film: '', marker: '', arrow: '' };
 
   function fade(time: number, start: number, end: number) {
     if (time <= start) return 0;
@@ -51,7 +50,6 @@
     const time = video.currentTime;
     setVar('title', '--title-alpha', fade(time, 2, 6.2));
     setVar('film', '--film-alpha', 1 - fade(time, 18.5, 23.3));
-    setVar('texture', '--texture-alpha', 0.3 * (fade(time, 18.5, 21.7) - fade(time, 21.7, 24)));
     setVar('marker', '--marker-alpha', fade(time, 23, 24.45));
     setVar('arrow', '--arrow-alpha', fade(time, 23.55, 25));
 
