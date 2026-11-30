@@ -20,3 +20,28 @@ const isHome = Astro.url.pathname === '/home/' || Astro.url.pathname === '/home'
     </nav>
   </div>
 </header>
+{isHome && (
+  <script>
+    const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.masthead nav a[href^="#"]'));
+    const targets = navLinks
+      .map((a) => ({ link: a, el: document.querySelector<HTMLElement>(a.getAttribute('href')!) }))
+      .filter((item): item is { link: HTMLAnchorElement; el: HTMLElement } => Boolean(item.el));
+
+    if (targets.length) {
+      const spy = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          for (const { link, el } of targets) {
+            if (el === entry.target) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          }
+        }
+      }, { rootMargin: '-35% 0px -55% 0px' });
+
+      targets.forEach(({ el }) => spy.observe(el));
+    }
+  </script>
+)}

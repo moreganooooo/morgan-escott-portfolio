@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*", "src/types/**/*.d.ts"],
-  "exclude": ["dist"],
+  "exclude": ["dist", "public", ".vercel", "tina/__generated__"],
   "compilerOptions": {
     "strictNullChecks": true,
     "skipLibCheck": true

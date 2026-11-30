@@ -1,4 +1,6 @@
 ---
+import { caseStudies } from '../data/case-studies';
+
 interface CaseStudy {
   title: string;
   kicker: string;
@@ -7,8 +9,17 @@ interface CaseStudy {
   highlights: readonly string[];
   link: string | null;
 }
-interface Props { project: CaseStudy; }
+interface Props {
+  project: CaseStudy;
+}
+
 const { project } = Astro.props;
+const entries = Object.entries(caseStudies);
+const index = entries.findIndex(([, item]) => item.title === project.title);
+const urlFor = (slug: string) => (slug === 'school-outreach' ? '/project/' : `/project/${slug}/`);
+
+const prev = index > 0 ? entries[index - 1] : null;
+const next = index >= 0 && index < entries.length - 1 ? entries[index + 1] : null;
 ---
 <article class="case-study"><div class="case-inner">
   <a class="back-link" href="/home/#projects">← All projects</a>
@@ -22,6 +33,22 @@ const { project } = Astro.props;
     {project.sections.map(([heading, body]) => <section><h2>{heading}</h2><p>{body}</p></section>)}
     {project.link && <a class="back-link" href={project.link} target="_blank" rel="noopener noreferrer">Explore related work ↗</a>}
   </div>
+  {(prev || next) && (
+    <nav class="case-pager" aria-label="More case studies">
+      {prev ? (
+        <a class="case-pager-link" href={urlFor(prev[0])}>
+          <span class="kicker">← Previous</span>
+          <strong>{prev[1].title}</strong>
+        </a>
+      ) : <span />}
+      {next && (
+        <a class="case-pager-link case-pager-next" href={urlFor(next[0])}>
+          <span class="kicker">Next →</span>
+          <strong>{next[1].title}</strong>
+        </a>
+      )}
+    </nav>
+  )}
   <div class="case-footer">
     <a class="back-link" href="/home/#projects">← Back to selected work</a>
     <a class="back-link" href="mailto:escott.morgan@gmail.com">Talk about a project ↗</a>

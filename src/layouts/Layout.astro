@@ -9,15 +9,20 @@ interface Props {
   title: string;
   description?: string;
   landing?: boolean;
+  ogImage?: string;
+  preloadDesk?: boolean;
 }
 
 const {
   title,
   description = 'Creative marketing strategist with 10+ years building lifecycle email campaigns, content systems, and sales enablement infrastructure.',
   landing = false,
+  ogImage = '/neon/desk.webp',
+  preloadDesk = false,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -30,7 +35,18 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:image" content={ogImageURL.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL.href} />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    {preloadDesk && (
+      <>
+        <link rel="preload" href="/neon/desk.webp" as="image" type="image/webp" />
+        <link rel="preload" href="/neon/desk-foreground.webp" as="image" type="image/webp" />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalURL.href} />
     <title>{title}</title>
@@ -38,5 +54,11 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site
   <body>
     {!landing && <><a class="skip" href="#content">Skip to content</a><Nav /></>}
     <main id="content"><slot /></main>
+    <script>
+      import { inject } from '@vercel/analytics';
+      import { injectSpeedInsights } from '@vercel/speed-insights';
+      inject();
+      injectSpeedInsights();
+    </script>
   </body>
 </html>

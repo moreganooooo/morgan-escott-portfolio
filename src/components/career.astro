@@ -6,7 +6,7 @@ import career from '../data/career.json';
     <p class="kicker">The work behind the work</p>
     <h2>Experience<span>.</span></h2>
     <div class="career-list">
-      {career.items.map(item => <article>
+      {career.items.map(item => <article data-roles={(item.roles ?? ['all']).join(',')}>
         <div>
           <h3>{item.company}</h3>
           {item.period && <p class="career-period">{item.period}</p>}

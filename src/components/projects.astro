@@ -1,7 +1,9 @@
 ---
 import ProjectCard from './project-card.astro';
 import data from '../data/projects.json';
-const slugFor = (link: string) => link;
+
+const featured = data.items.slice(0, 6);
+const archive = data.items.slice(6);
 ---
 <section class="work band" id="projects">
   <div class="wrap">
@@ -21,7 +23,37 @@ const slugFor = (link: string) => link;
       </label>
     </div>
     <p class="work-intro">A selection of campaigns, content systems, and creative projects. Each started with a question about the audience and what they needed next.</p>
-    <div class="work-list">{data.items.map(project => <ProjectCard project={{...project, link: slugFor(project.link)}} />)}</div>
+
+    <div class="work-list">
+      {featured.map(project => <ProjectCard project={project} />)}
+    </div>
+
+    {archive.length > 0 && (
+      <div class="work-archive">
+        <p class="kicker">More campaigns, editorial &amp; side builds</p>
+        <div class="archive-grid">
+          {archive.map(project => {
+            const external = project.link.startsWith('http');
+            return (
+              <a
+                class="archive-card"
+                href={project.link}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                data-roles={(project.roles ?? ['all']).join(',')}
+              >
+                <p class="kicker">{project.category}</p>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <span class="card-link-label">
+                  {external ? (project.link.includes('github.com') ? 'Open Repo ↗' : 'Open Website ↗') : 'Read case study →'}
+                </span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    )}
   </div>
 </section>
 

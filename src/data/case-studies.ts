@@ -95,26 +95,27 @@ export const caseStudies = {
     highlights: ["Volunteer profiles and newsletter features", "Human-interest editorial writing", "Mission-driven storytelling"],
     link: null
   },
-  "district-targeting": {
-      title: "Making local credibility do the talking",
-      kicker: "Treering · District Strategy",
-      intro: "A district-focused campaign for McKinney ISD using nearby school proof and stakeholder-specific messaging.",
-      sections: [
-          ["Lead with familiar neighbors", "Placeholder — summarize how nearby school relationships built credibility."],
-          ["Tailor to each stakeholder", "Placeholder — summarize how messaging shifted across school and district roles."]
+    "district-targeting": {
+        title: "Making local credibility do the talking",
+        kicker: "Treering · District Strategy",
+        intro: "A district-focused campaign for McKinney ISD using nearby school proof and stakeholder-specific messaging to make an unfamiliar vendor feel vetted and local.",
+        sections: [
+          ["Lead with familiar neighbors", "Rather than pitching McKinney ISD from scratch, outreach anchored the conversation in neighboring schools already using Treering—turning local adoption into immediate social proof."],
+          ["Tailor to each stakeholder", "Messaging adapted across school-level and district-level roles so principals, advisers, and administrators each saw how Treering solved their specific yearbook and workflow priorities."],
+          ["Turn outreach into repeatable playbooks", "What started as a targeted district push became a documented framework for pairing geo-specific proof with role-based segmentation."]
         ],
-      highlights: ["Geo-targeted outreach", "Local social proof", "Stakeholder messaging"],
-      link: null
+        highlights: ["Geo-targeted outreach", "Local social proof", "Stakeholder messaging"],
+        link: null
   },
     "mobile-strategy": {
         title: "One brand, three mobile experiences",
         kicker: "Waste Management · VML",
-        intro: "A mobile strategy concept designing distinct experiences—WM Mobile, Planet Recycle, and Free Trade—around separate customer mindsets.",
+        intro: "A mobile strategy concept designing three distinct experiences—WM Mobile, Planet Recycle, and Free Trade—around separate customer mindsets.",
         sections: [
-            ["Separate customer jobs to be done", "Placeholder — summarize the three audience mindsets."],
-            ["Connect each app to a clear goal", "Placeholder — summarize the cross-channel copy and business value."]
+          ["Separate customer jobs to be done", "Instead of forcing every user into one generic utility app, the concept split the brand into three focused experiences tailored to service management, recycling engagement, and peer-to-peer material exchange."],
+          ["Connect each app to a clear goal", "Each product carried tailored messaging and user flows so brand purpose, customer utility, and business objectives reinforced one another across channels."]
         ],
         highlights: ["Mobile strategy", "Consumer insight", "Cross-channel copy"],
         link: null
-    },
+  },
 } as const;

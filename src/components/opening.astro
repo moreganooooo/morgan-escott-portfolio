@@ -48,13 +48,13 @@
 
   function draw() {
     const time = video.currentTime;
-    setVar('title', '--title-alpha', fade(time, 2, 6.2));
-    setVar('film', '--film-alpha', 1 - fade(time, 18.5, 23.3));
-    setVar('marker', '--marker-alpha', fade(time, 23, 24.45));
-    setVar('arrow', '--arrow-alpha', fade(time, 23.55, 25));
+    setVar('title', '--title-alpha', fade(time, 0.5, 2.2));
+    setVar('film', '--film-alpha', 1 - fade(time, 14, 20));
+    setVar('marker', '--marker-alpha', fade(time, 1.8, 3.1));
+    setVar('arrow', '--arrow-alpha', fade(time, 2.2, 3.6));
 
-    intro.classList.toggle('title-visible', time > 2);
-    intro.classList.toggle('arrow-visible', time > 23.55);
+    intro.classList.toggle('title-visible', time > 0.5);
+    intro.classList.toggle('arrow-visible', time > 2.2);
   }
 
   function tick() {
