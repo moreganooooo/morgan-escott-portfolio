@@ -84,6 +84,9 @@ const history = [
         <div class="resume-job-heading"><h3>{job.company}</h3><p>{job.period}</p></div>
         <h4>{job.role}</h4>
         {job.details.length > 0 && <ul>{job.details.map(item => <li>{item}</li>)}</ul>}
+        {job.company === "Treering Yearbooks" && (
+          <p class="resume-career-note"><em>After a fulfilling run at Treering, I took time to support a loved one’s health and invest in my professional growth. I’m excited to return to work with renewed focus.</em></p>
+        )}
       </article>)}
     </section>
     <section class="resume-section">
@@ -101,17 +104,17 @@ const history = [
         <h2>Education</h2>
         <article class="resume-credential">
           <h3>BS, Journalism &amp; Strategic Communication</h3>
-          <p>University of Kansas · 2006–2008 · GPA 3.56</p>
-          <p>Phi Theta Kappa Scholarship; Marketing Intern, Lied Center of Performing Arts.</p>
+          <p>University of Kansas · GPA 3.56</p>
+          <p>Phi Theta Kappa Scholarship; Marketing Intern, Lied Center of Performing Arts (800% social media follower growth).</p>
         </article>
         <article class="resume-credential">
           <h3>AA, Journalism</h3>
-          <p>Kansas City Kansas Community College · 2004–2006 · GPA 3.75</p>
-          <p>Full academic scholarship; graduated with honors; Editor-in-Chief of the student newspaper.</p>
+          <p>Kansas City Kansas Community College · GPA 3.75</p>
+          <p>Full academic scholarship; graduated with honors; Editor-in-Chief, The Advocate student newspaper.</p>
         </article>
         <article class="resume-credential">
           <h3>Graphic Design coursework</h3>
-          <p>Johnson County Community College · 2010–2011 · GPA 3.86</p>
+          <p>Johnson County Community College · GPA 3.86</p>
           <p>Color theory, typography, illustration, 3D concepts, desktop publishing, and film photography.</p>
         </article>
       </div>

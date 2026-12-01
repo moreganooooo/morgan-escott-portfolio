@@ -35,9 +35,10 @@ const fromSiteRoot = (url: string) => /^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url) ?
     </div>
   </div>
   <dl class="wrap results">
-    <div><dt>Closed-won revenue from opportunities I generated</dt><dd>$1.5M+</dd></div>
-    <div><dt>Outreach sequences reorganized into a usable library</dt><dd>129</dd></div>
-    <div><dt>Teammates trained on Salesforce and Outreach</dt><dd>20+</dd></div>
+    <div><dt>Open / reply rate on PTA Council campaigns (0 opt-outs)</dt><dd>74% / 22%</dd></div>
+    <div><dt>Stale, unworked accounts surfaced via CRM audit</dt><dd>$3M+</dd></div>
+    <div><dt>Outreach sequences unified into a tagged team library</dt><dd>129</dd></div>
+    <div><dt>First outbound hire past $1M sourced (+17% Year 1)</dt><dd>$1M+</dd></div>
   </dl>
   {data.expertise?.length && <div class="wrap expertise">
     <p class="kicker">A few things I love doing</p>
@@ -53,6 +54,7 @@ const fromSiteRoot = (url: string) => /^(?:[a-z][a-z\d+.-]*:|\/|#)/i.test(url) ?
     if (portrait.complete && portrait.naturalWidth === 0) useFallback();
     else portrait.addEventListener('error', useFallback, { once: true });
   }
+
   const strip = document.querySelector<HTMLElement>('.about-marquee');
   const toggle = strip?.querySelector<HTMLButtonElement>('button');
   if (strip && toggle) {

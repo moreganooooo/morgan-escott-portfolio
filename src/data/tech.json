@@ -5,11 +5,13 @@
       "skills": [
         {"name": "Salesforce", "icon": "mdi:cloud-outline", "roles": ["sales-ops","admin"]},
         {"name": "Outreach", "icon": "mdi:email-outline", "roles": ["sales-ops","marketing"]},
+        {"name": "HubSpot", "icon": "mdi:hubspot", "roles": ["marketing","sales-ops"]},
         {"name": "PersistIQ", "icon": "mdi:email-outline", "roles": ["sales-ops","marketing"]},
         {"name": "Mailchimp", "icon": "mdi:email-outline", "roles": ["marketing"]},
         {"name": "Drift", "icon": "mdi:message-text-outline", "roles": ["marketing","sales-ops"]},
         {"name": "Tout", "icon": "mdi:send-outline", "roles": ["sales-ops","marketing"]},
-        {"name": "Vidyard", "icon": "mdi:video-outline", "roles": ["marketing","sales-ops"]}
+        {"name": "Vidyard", "icon": "mdi:video-outline", "roles": ["marketing","sales-ops"]},
+        {"name": "Thnks", "icon": "mdi:gift-outline", "roles": ["marketing","sales-ops"]}
       ]
     },
     {
@@ -21,6 +23,7 @@
         {"name": "Google Analytics", "icon": "mdi:chart-line", "roles": ["marketing"]},
         {"name": "Google Ads", "icon": "mdi:bullhorn-outline", "roles": ["marketing"]},
         {"name": "Airtable", "icon": "mdi:table-large", "roles": ["sales-ops","admin"]},
+        {"name": "Google Sheets", "icon": "mdi:google-spreadsheet", "roles": ["sales-ops","admin"]},
         {"name": "SEO", "icon": "mdi:magnify", "roles": ["marketing","creative"]}
       ]
     },
@@ -54,6 +57,7 @@
       "title": "Technical",
       "skills": [
         {"name": "Python", "icon": "mdi:language-python", "roles": ["sales-ops","admin"]},
+        {"name": "Claude Code", "icon": "mdi:code-tags", "roles": ["sales-ops","creative"]},
         {"name": "HTML / CSS", "icon": "mdi:language-html5", "roles": ["creative","marketing"]},
         {"name": "GitHub", "icon": "mdi:github", "roles": ["creative","sales-ops","admin"]}
       ]

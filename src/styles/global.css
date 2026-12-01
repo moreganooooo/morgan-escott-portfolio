@@ -95,9 +95,9 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
 .bio { max-width: 40rem; font-size: clamp(1.05rem, 1.45vw, 1.24rem); }
 .inline-links { flex-wrap: wrap; gap: 1.25rem; font-weight: 600; }
 .about .inline-links { margin-top: 1.25rem; color: #ffca79; }
-.results { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: clamp(3rem,6vw,6rem); border-top: 1px solid #ffb9df60; padding-top: 2rem; }
+.results { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; margin-top: clamp(3rem,6vw,6rem); border-top: 1px solid #ffb9df60; padding-top: 2rem; }
 .results div { display: flex; flex-direction: column-reverse; justify-content: end; }
-.results dd { color: #ffae4d; font-size: clamp(3rem, 5.7vw, 6rem); font-weight: 550; letter-spacing: -.075em; line-height: 1.1; }
+.results dd { color: #ffae4d; font-size: clamp(2.3rem, 4.1vw, 4.2rem); font-weight: 550; letter-spacing: -.04em; line-height: 1.08; }
 .results dt { max-width: 18rem; font-size: .98rem; }
 .work-heading, .contact-row, .credits { flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .work h2 span, .contact h2 span { color: var(--rose); }
@@ -320,8 +320,18 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
 .case-pager-link strong { font: 600 1.05rem/1.25 var(--display); }
 .case-pager-next { text-align: right; }
 
+/* Expandable recommendation letters & resume career note */
+.letter-details { margin-top: .95rem; }
+.letter-details summary { cursor: pointer; display: inline-flex; align-items: center; gap: .35rem; color: #842153; font: 650 .84rem/1 var(--display); text-decoration: underline; text-underline-offset: .2em; list-style: none; }
+.letter-details summary::-webkit-details-marker { display: none; }
+.letter-details summary::after { content: '↓'; font-size: .9em; transition: transform .2s ease; }
+.letter-details[open] summary::after { transform: rotate(180deg); }
+.letter-body { margin-top: .85rem; padding-top: .85rem; border-top: 1px solid var(--rule); display: grid; gap: .65rem; font-size: .92rem; line-height: 1.55; }
+.resume-career-note { margin-top: .55rem; font-size: .88rem; opacity: .88; }
+
 @media (max-width: 900px) {
   .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (orientation: portrait) {
   .desk-hero, .desk-foreground { background-position: center 42%; }

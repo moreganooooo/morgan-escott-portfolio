@@ -2,14 +2,14 @@ export const caseStudies = {
   "school-outreach": {
     title: "Making school outreach easier to teach",
     kicker: "Treering · Sales enablement & CRM operations",
-    intro: "A rep could know exactly what they wanted to say to a school and still need help finding the right email sequence. At Treering, part of my job was getting that knowledge out of my head and into tools the whole team could use.",
+    intro: "A rep could know what they wanted to say to a school and still spend half an hour hunting for the right sequence or workflow. At Treering, I built the shared content library, QA system, and 8-step process site that turned tribal knowledge into repeatable infrastructure.",
     sections: [
-      ["Start with the reader", "I built messaging around school level, audience role, and the realities of a school’s yearbook program. Knowing someone worked at a school was only the starting point. The useful question was what that person actually handled and what information would make their next decision easier."],
-      ["Make the work findable", "I reorganized 129 Outreach sequences, added tags, and documented how to use the library. I also created a 14-category campaign QA checklist to make review a repeatable process, with particular attention to personalization logic and brand voice."],
-      ["Give new reps somewhere to look", "I mapped the SDR process and built an internal onboarding resource covering tools, browser setup, Salesforce tags, and outbound workflows. It became part of formal new-hire training. I also developed live and asynchronous training for more than 20 teammates."]
+      ["Start with the reader", "I built 100+ segmented campaigns across Title 1, Private School, Hot Zone districts, and PTA Councils—pairing Outreach if/then variable logic with the often-overlooked Personal Note field to scale genuine local proof and personal research. Private School and Title 1 sequences reached 95% open and 54% reply rates."],
+      ["Make the work findable and trusted", "As chair of the cross-department Content Committee, I audited and reorganized 129 Outreach sequences into tagged collections, maintained team-wide voice/tone guidelines, and enforced a 14-category QA checklist before launch—helping a January 2022 six-sequence suite reach a 63% average open rate across 3,337 prospects."],
+      ["Map the full workflow", "Because new reps needed almost a full school-year cycle for the process to click, I mapped the entire SDR workflow in MindNode and built an internal Wix help site covering open tabs, Chrome extensions, Salesforce steps, and escalation paths. I also delivered live and async workshops for 20+ teammates."]
     ],
-    highlights: ["129 Outreach sequences reorganized", "14-category campaign QA checklist", "Training resources used by 20+ teammates"],
-    link: "https://moreganooooo.github.io/CuripodApplication/#stories"
+    highlights: ["129 Outreach sequences unified", "14-category QA checklist", "63% avg open rate across 3,337 prospects"],
+    link: "https://escottmorgan.wixsite.com/processmap"
   },
   "time-specific-follow-up": {
     title: "A better time to follow up",
@@ -26,13 +26,13 @@ export const caseStudies = {
   "contract-objection": {
     title: "When the contract isn't up yet",
     kicker: "Treering · Email strategy & objection handling",
-    intro: "A prospect could like TreeRing and still be unable to make a change because an existing yearbook contract stood in the way. The job was to stay useful without pretending that constraint wasn't real.",
+    intro: "A prospect could love Treering and still be locked into an existing yearbook contract. Rather than pushing harder or abandoning the relationship, I designed a 10-step nurture that respected their commitment while keeping Treering top of mind—earning a 34% reply rate.",
     sections: [
-      ["Lead with a real difference", "The sequence explained TreeRing’s contract-free approach, flexible timelines, and school-friendly pricing without treating the existing agreement as an objection to bulldoze."],
-      ["Give value between asks", "Messages included educational resources, customer stories, video, and practical information that helped schools evaluate their options."],
-      ["Play the long game", "The multi-step nurture acknowledged current commitments and created a respectful reason to reconnect when a decision window opened."]
+      ["Lead with a real difference", "The sequence contrasted Treering’s print-on-demand, contract-free model and sustainability mission against traditional lock-in agreements without treating the school’s current vendor choice as an error."],
+      ["Give value between asks", "Touches delivered practical evaluation guides, customer proof, Vidyard video walkthroughs, and resources schools could share with committees ahead of contract decision windows."],
+      ["Play the long game", "Acknowledging real contract constraints earned trust early—generating a 34% reply rate and creating warm re-entry points as soon as a school’s decision window opened."]
     ],
-    highlights: ["10-step long-term nurture", "Value-first objection handling", "Multi-format resources and customer proof"],
+    highlights: ["34% reply rate", "10-step long-term nurture", "Value-first objection handling"],
     link: null
   },
   "family-financial-makeover": {
@@ -65,7 +65,7 @@ export const caseStudies = {
     intro: "A physical yearbook sample represented a meaningful investment. The follow-up needed to make sure it reached the right person, invite a response, and offer a useful next step without rushing the decision.",
     sections: [
       ["Confirm the sample arrived", "The sequence began with delivery confirmation and a simple request for feedback."],
-      ["Progressively add value", "Later touches introduced the software, offered a demonstration, shared reasons to consider TreeRing, and supplied customer references and evaluation resources."],
+      ["Progressively add value", "Later touches introduced the software, offered a demonstration, shared reasons to consider Treering, and supplied customer references and evaluation resources."],
       ["Coordinate the channels", "Email steps were paired with phone touchpoints and A/B-tested subject lines, with flexible scheduling options for busy school staff."]
     ],
     highlights: ["Physical sample follow-up", "Multi-touch email and phone coordination", "A/B-tested subject lines"],
@@ -95,27 +95,27 @@ export const caseStudies = {
     highlights: ["Volunteer profiles and newsletter features", "Human-interest editorial writing", "Mission-driven storytelling"],
     link: null
   },
-    "district-targeting": {
-        title: "Making local credibility do the talking",
-        kicker: "Treering · District Strategy",
-        intro: "A district-focused campaign for McKinney ISD using nearby school proof and stakeholder-specific messaging to make an unfamiliar vendor feel vetted and local.",
-        sections: [
-          ["Lead with familiar neighbors", "Rather than pitching McKinney ISD from scratch, outreach anchored the conversation in neighboring schools already using Treering—turning local adoption into immediate social proof."],
-          ["Tailor to each stakeholder", "Messaging adapted across school-level and district-level roles so principals, advisers, and administrators each saw how Treering solved their specific yearbook and workflow priorities."],
-          ["Turn outreach into repeatable playbooks", "What started as a targeted district push became a documented framework for pairing geo-specific proof with role-based segmentation."]
-        ],
-        highlights: ["Geo-targeted outreach", "Local social proof", "Stakeholder messaging"],
-        link: null
+  "district-targeting": {
+    title: "Making local credibility do the talking",
+    kicker: "Treering · District & PTA Strategy",
+    intro: "When individual schools said publisher decisions lived at the district or PTA Council level, the normal rule was to move on. Instead, I built a top-down outreach strategy using nearby school proof and stakeholder-specific messaging.",
+    sections: [
+      ["Lead with familiar neighbors", "Using Salesforce and territory prioritization sheets, outreach anchored cold conversations in nearby partner schools—so principals and PTA leaders recognized their own peers before hearing a pitch."],
+      ["Turn a council meeting into statewide reach", "For the Gwinnett County PTA Council in Georgia, I designed a custom slide deck delivered virtually by our Head of Sales to school PTA leaders across the district. That presentation sparked conversations with neighboring councils and led to statewide promotion with the Georgia PTA."],
+      ["Scale from one experiment to a dedicated function", "Across PTA Council campaigns, outreach hit a 74% open rate, 22% reply rate, and 0 opt-outs—using human-first copy paired with Thnks gifting and wildflower-seed paper notes. District demand grew so quickly that a direct report stepped into a dedicated district contracts and vendor-requests role."]
+    ],
+    highlights: ["74% open / 22% reply / 0 opt-outs", "Gwinnett → Georgia PTA promotion", "Scaled into dedicated district role"],
+    link: null
   },
-    "mobile-strategy": {
-        title: "One brand, three mobile experiences",
-        kicker: "Waste Management · VML",
-        intro: "A mobile strategy concept designing three distinct experiences—WM Mobile, Planet Recycle, and Free Trade—around separate customer mindsets.",
-        sections: [
-          ["Separate customer jobs to be done", "Instead of forcing every user into one generic utility app, the concept split the brand into three focused experiences tailored to service management, recycling engagement, and peer-to-peer material exchange."],
-          ["Connect each app to a clear goal", "Each product carried tailored messaging and user flows so brand purpose, customer utility, and business objectives reinforced one another across channels."]
-        ],
-        highlights: ["Mobile strategy", "Consumer insight", "Cross-channel copy"],
-        link: null
-  },
+  "mobile-strategy": {
+    title: "One brand, three mobile experiences",
+    kicker: "Waste Management · VML",
+    intro: "A mobile strategy concept designing three distinct experiences—WM Mobile, Planet Recycle, and Free Trade—around separate customer mindsets.",
+    sections: [
+      ["Separate customer jobs to be done", "Instead of forcing every user into one generic utility app, the concept split the brand into three focused experiences tailored to service management, recycling engagement, and peer-to-peer material exchange."],
+      ["Connect each app to a clear goal", "Each product carried tailored messaging and user flows so brand purpose, customer utility, and business objectives reinforced one another across channels."]
+    ],
+    highlights: ["Mobile strategy", "Consumer insight", "Cross-channel copy"],
+    link: null
+  }
 } as const;
