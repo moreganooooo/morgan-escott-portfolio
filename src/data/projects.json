@@ -60,6 +60,23 @@
       ]
     },
     {
+      "title": "When the contract isn't up yet",
+      "description": "A long-term objection-handling sequence for schools already committed to another yearbook provider. The messaging paired patient follow-up with useful resources and a clear explanation of Treering's contract-free model.",
+      "images": [],
+      "tech": [
+        "Objection handling",
+        "Email strategy",
+        "Value proposition"
+      ],
+      "platforms": [],
+      "link": "/project/contract-objection/",
+      "category": "Lifecycle & Email",
+      "roles": [
+        "marketing",
+        "sales-ops"
+      ]
+    },
+    {
       "title": "One brand, three mobile experiences",
       "description": "A VML strategy concept for Waste Management: WM Mobile, Planet Recycle, and Free Trade, each designed around a distinct customer mindset and business goal.",
       "images": [],
@@ -87,23 +104,6 @@
       ],
       "platforms": [],
       "link": "/project/time-specific-follow-up/",
-      "category": "Lifecycle & Email",
-      "roles": [
-        "marketing",
-        "sales-ops"
-      ]
-    },
-    {
-      "title": "When the contract isn't up yet",
-      "description": "A long-term objection-handling sequence for schools already committed to another yearbook provider. The messaging paired patient follow-up with useful resources and a clear explanation of Treering's contract-free model.",
-      "images": [],
-      "tech": [
-        "Objection handling",
-        "Email strategy",
-        "Value proposition"
-      ],
-      "platforms": [],
-      "link": "/project/contract-objection/",
       "category": "Lifecycle & Email",
       "roles": [
         "marketing",

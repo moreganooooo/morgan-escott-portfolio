@@ -17,14 +17,37 @@ const { project } = Astro.props;
 const images = project.images ?? [];
 const isSlider = images.length > 1;
 const external = project.link.startsWith('http');
+
+const metricCovers: Record<string, { stat: string; detail: string }> = {
+  '/project/district-targeting/': {
+    stat: '74% open · 22% reply',
+    detail: '0 opt-outs · Gwinnett → Georgia PTA',
+  },
+  '/project/contract-objection/': {
+    stat: '34% reply rate',
+    detail: '10-step value-first nurture',
+  },
+  '/project/time-specific-follow-up/': {
+    stat: '85% open · 39% reply',
+    detail: 'Timed to school planning cycles',
+  },
+};
+const metricCover = metricCovers[project.link];
 ---
-<a class:list={['work-card', { featured: images.length > 0 }]} href={project.link}
+<a class:list={['work-card', { featured: images.length > 0 || Boolean(metricCover) }]} href={project.link}
    target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
    data-roles={(project.roles ?? ['all']).join(',')}>
-  {images.length > 0 && <div class:list={['cover', { 'image-slider': isSlider }]}>
-    {images.map((src, index) => <img src={src} loading="lazy" alt="" class={index ? 'opacity-0' : 'opacity-100'} />)}
-    {project.platforms?.map(platform => <Icon name={`mdi:${platform}`} class="platform-icon" />)}
-  </div>}
+  {images.length > 0 ? (
+    <div class:list={['cover', { 'image-slider': isSlider }]}>
+      {images.map((src, index) => <img src={src} loading="lazy" alt="" class={index ? 'opacity-0' : 'opacity-100'} />)}
+      {project.platforms?.map(platform => <Icon name={`mdi:${platform}`} class="platform-icon" />)}
+    </div>
+  ) : metricCover && (
+    <div class="cover cover-metric" aria-hidden="true">
+      <span class="cover-metric-stat">{metricCover.stat}</span>
+      <span class="cover-metric-detail">{metricCover.detail}</span>
+    </div>
+  )}
   <div class="card-copy">
     <p class="kicker">{project.category}</p>
     <h3>{project.title}</h3><p>{project.description}</p>
