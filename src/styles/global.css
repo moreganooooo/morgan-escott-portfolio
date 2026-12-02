@@ -33,7 +33,7 @@ section, footer, main { scroll-margin-top: var(--header); }
 .masthead { position: sticky; top: 0; z-index: 5; color: var(--paper); background: var(--plum); border-bottom: 1px solid #ff79b73d; }
 .masthead-inner, nav, .wordmark, .hero-actions, .intro-controls, .inline-links, .work-heading, .contact-row, .credits { display: flex; align-items: center; }
 .masthead-inner { min-height: var(--header); justify-content: space-between; gap: 1rem; }
-.wordmark { color: #ef2c5a; font-size: clamp(1.08rem, 2vw, 1.7rem); letter-spacing: -.06em; line-height: 1; text-transform: uppercase; white-space: pre; }
+.wordmark { color: #ff7393; font-size: clamp(1.08rem, 2vw, 1.7rem); letter-spacing: -.06em; line-height: 1; text-transform: uppercase; white-space: pre; }
 .star { display: grid; place-items: center; color: var(--orange); width: 1.3em; height: 1.3em; margin-right: .3em; font-size: 1.05em; }
 nav { gap: clamp(.75rem, 2.5vw, 2.6rem); font-size: .95rem; }
 nav a { color: var(--hero-orange); padding-block: .5rem; }
@@ -63,13 +63,13 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
 .quote-star { width: 2.5rem; height: 2.5rem; color: var(--plum); margin-bottom: .75rem; }
 .hero-track { background: var(--plum); }
 .desk-hero { position: relative; overflow: hidden; min-height: calc(100svh - var(--header)); display: flex; flex-direction: column; justify-content: flex-end; padding: 3.5rem 0 2.25rem; background: url('/neon/desk.webp') center/cover; contain: layout style; }
-.desk-hero h1 { position: relative; z-index: 2; margin-block: auto; line-height: 1.1; font-size: clamp(2.7rem, 7.2vw, 8rem); color: var(--hero-orange); text-shadow: 0 2px 14px #2b0b29b8; font-weight: 400; letter-spacing: 0; font-style: italic; padding-inline: 5vw; }
+.desk-hero .headline { position: relative; z-index: 2; margin-block: auto; line-height: 1.1; font-size: clamp(2.7rem, 7.2vw, 8rem); color: var(--hero-orange); text-shadow: 0 2px 14px #2b0b29b8; font-weight: 400; letter-spacing: 0; font-style: italic; padding-inline: 5vw; }
 .hero-overlay { position: relative; z-index: 4; display: grid; justify-items: center; gap: 1.1rem; padding-inline: 5vw; }
 .hero-spotlight { max-width: 44rem; padding: 1.1rem 1.45rem; border-radius: 1.15rem; border: 1px solid #ff79b752; background: #2d0d2bc7; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: var(--paper); text-align: center; box-shadow: 0 1rem 2.5rem #1e071c55; }
 .hero-spotlight .kicker { color: var(--pink); }
-.hero-lead { margin-top: .35rem; font-size: clamp(.98rem, 1.3vw, 1.14rem); line-height: 1.45; }
+.hero-lead { margin-top: .35rem; font-family: 'Inter Variable', Arial, sans-serif; font-weight: 400; letter-spacing: normal; font-size: clamp(.98rem, 1.3vw, 1.14rem); line-height: 1.45; }
 .hero-actions { justify-content: center; flex-wrap: wrap; gap: 1rem; }
-.hero-actions .button { display: inline-flex; align-items: center; gap: .4rem; background: linear-gradient(145deg,#f67c09,#c12a70 68%); color: white; }
+.hero-actions .button { display: inline-flex; align-items: center; gap: .4rem; background: linear-gradient(145deg,#c4500a,#c12a70 68%); color: white; }
 .hero-actions .plum-button { background: linear-gradient(145deg,#5e1b5a,#ac1c6b); }
 .hero-actions svg { width: 1.3em; height: 1.3em; }
 .about { background: var(--plum); color: var(--paper); }
@@ -81,7 +81,7 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
 .testimonial-group > h3 { font-size: clamp(1.4rem, 2.2vw, 2rem); margin-bottom: 1rem; }
 .testimonial-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .testimonial-card { margin: 0; padding: clamp(1.2rem, 2vw, 1.7rem); border: 1px solid var(--rule); border-radius: 1.25rem; background: #fff3ecb8; display: flex; flex-direction: column; min-height: 15rem; }
-.testimonial-label { color: var(--rose); font: 650 .72rem/1 var(--display); letter-spacing: .07em; text-transform: uppercase; }
+.testimonial-label { color: #842153; font: 650 .72rem/1 var(--display); letter-spacing: .07em; text-transform: uppercase; }
 .testimonial-quote { margin-top: 1rem; font-size: clamp(1rem, 1.35vw, 1.16rem); line-height: 1.5; }
 .testimonial-card footer { margin-top: auto; padding-top: 1.25rem; display: flex; flex-direction: column; gap: .1rem; font-size: .86rem; }
 .testimonial-card footer span { opacity: .78; }
@@ -170,7 +170,7 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
   .intro.intro-settled h1, .intro.intro-settled .enter { opacity: 1; transition: opacity 1.2s ease; }
   .intro.intro-settled .build-word::before { opacity: 1; }
 
-  .desk-hero h1 { position: absolute; z-index: 2; left: 0; top: 20%; display: flex; width: max-content; padding: 0; white-space: nowrap; animation: drift 84s linear infinite; }
+  .desk-hero .headline { position: absolute; z-index: 2; left: 0; top: 20%; display: flex; width: max-content; padding: 0; white-space: nowrap; animation: drift 84s linear infinite; }
   .headline-run { flex: none; padding-inline-start: 5vw; white-space: pre; }
   .desk-hero .headline-repeat, .desk-hero .headline-join { display: inline; }
   .desk-hero[data-paused] h1 { animation-play-state: paused; }
@@ -181,6 +181,7 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
 }
 .headline-repeat, .headline-join { display: none; }
 @media (max-width: 680px) {
+  h2 { font-size: clamp(2rem, 10.4vw, 3.1rem); }
   :root { --header: 3.8rem; }
   nav { gap: .7rem; font-size: .83rem; }
   .nav-career, .nav-testimonials { display: none; }
@@ -245,7 +246,7 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
 .expertise h3 { max-width: 52rem; margin-top: .7rem; font: 550 clamp(1.8rem,3.8vw,3.4rem)/1.08 var(--display); letter-spacing: -.055em; }
 .expertise ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem 2rem; margin-top: 1.5rem; padding: 0; list-style: none; }
 .expertise li { border-bottom: 1px solid #ffffff35; padding: .65rem 0; color: #ffd4e6; }
-.about h2 em, .education h2 em, .work h2 em { color: var(--rose); }
+.education h2 em, .work h2 em { color: var(--rose); }
 .experience h2 { margin-top: .55rem; }
 .experience h2 span { color: var(--rose); }
 .career-period { font-weight: 650; margin-top: .45rem; }
@@ -317,7 +318,7 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
 .archive-card.role-match::before { content: 'Role match'; align-self: start; margin-bottom: .5rem; padding: .2rem .55rem; border-radius: 999px; background: var(--rose); color: white; font: 650 .68rem/1 var(--display); letter-spacing: .05em; text-transform: uppercase; }
 
 .case-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-.case-pager-link { display: grid; gap: .3rem; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-radius: .95rem; background: #fae1e680; transition: border-color .2s ease, transform .2s ease; }
+.case-pager-link { color: var(--ink); display: grid; gap: .3rem; padding: 1rem 1.2rem; border: 1px solid var(--rule); border-radius: .95rem; background: #fae1e680; transition: border-color .2s ease, transform .2s ease; }
 .case-pager-link:hover { border-color: var(--rose); transform: translateY(-.15rem); }
 .case-pager-link .kicker { color: #842153; }
 .case-pager-link strong { font: 600 1.05rem/1.25 var(--display); }
@@ -357,6 +358,8 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
 
 @media (max-width: 900px) {
   .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 681px) and (max-width: 900px) {
   .results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (orientation: portrait) {
@@ -370,7 +373,7 @@ nav .nav-contact { color: var(--hero-orange); border: 1px solid currentColor; bo
   nav::-webkit-scrollbar { display: none; }
   nav a { white-space: nowrap; }
   .nav-career, .nav-testimonials { display: inline-block; }
-  .desk-hero h1 { top: 14%; }
+  .desk-hero .headline { top: 14%; }
 }
 @media (max-width: 680px) {
   .resume-heading-row { align-items: start; flex-direction: column; }
