@@ -1,0 +1,351 @@
+---
+// "The page is a sequence": the work below the hero, sent to the visitor one step at a time.
+// Copy is verbatim from the Copy Archive (Contract Objection sequence, Email 3) and the verified
+// metrics file (metric_005, In Contract sequence). Merge fields are the real Outreach variables.
+import { Image, getImage } from 'astro:assets';
+import glow from '../../assets/plates/ground-glow.png';
+import strategyPlate from '../../assets/plates/strategy-plate.png';
+
+const glowWide = await getImage({ src: glow, width: 3072, format: 'webp', quality: 72 });
+const glowStd = await getImage({ src: glow, width: 1536, format: 'webp', quality: 72 });
+
+const firstNameLogic = '{{#if custom11}}{{custom11}} {{last_name}}{{else}}{{first_name}}{{/if}}';
+const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account.name}}{{/if}}';
+---
+<section
+  id="sequence"
+  class="sequence"
+  aria-labelledby="sequence-title"
+  style={`--glow: image-set(url(${glowStd.src}) 1x, url(${glowWide.src}) 2x);`}
+>
+  <h2 id="sequence-title" class="sr-only">Morgan’s work, sent as a sequence</h2>
+  <ol class="steps">
+    <li class="step step-1">
+      <p class="step-marker"><span class="node" aria-hidden="true">1</span><span class="step-label">Step 1 · Day 0</span></p>
+
+      <article class="email-card" aria-label="Sample email: TreeRing contract objection sequence, email 3">
+        <header class="email-head">
+          <span class="email-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 6.6 8.2 6.4 8.2-6.4"/></svg>
+          </span>
+          <dl class="email-meta">
+            <div><dt>From:</dt> <dd><code>{'{{sender.first_name}}'}</code> at TreeRing</dd></div>
+            <div><dt>To:</dt> <dd>a school under contract</dd></div>
+          </dl>
+          <p class="email-time">Email 3</p>
+        </header>
+        <h3 class="email-subject">
+          <span class="sample" data-logic={schoolLogic}>Lincoln Elementary</span>’s yearbook contract
+        </h3>
+        <div class="email-body">
+          <p>Hi there <code class="chip" data-logic={firstNameLogic}>{'{{first_name}}'}</code>,</p>
+          <p>When does <code class="chip" data-logic={schoolLogic}>{'{{account.custom9}}'}</code> typically sign the yearbook contract?</p>
+          <p>TreeRing actually doesn’t require contracts at all, and our unique business model (no deadlines, no minimum orders, and no cost to schools with a guaranteed three-week turnaround) makes us a very flexible solution.</p>
+        </div>
+      </article>
+
+      <aside class="send-pill" aria-label="Result">
+        <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 2 2.6 9.9c-.7.3-.7 1.3 0 1.6l6.9 2.6L22 2Z"/><path fill="currentColor" d="M22 2 10.3 14.9l2.7 6.6c.3.7 1.3.7 1.6 0L22 2Z"/><path fill="currentColor" opacity=".72" d="m9.5 14.1.8 6.4c.1.6.8.8 1.2.4l1.5-1.8-3.5-5Z"/></svg>
+        <p>In Contract Sequence ·<br />34% reply rate</p>
+      </aside>
+    </li>
+
+    <li class="step step-2">
+      <p class="step-marker"><span class="node" aria-hidden="true">2</span><span class="step-label">Step 2 · Day 3</span></p>
+      <div class="enrolled">
+        <svg class="enrolled-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 8.6c1.4 1.3 4.3 2 7.5 2s6.1-.7 7.5-2v3.1c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8V8.6Zm0 6c1.4 1.3 4.3 2 7.5 2s6.1-.7 7.5-2v3.1c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8v-3.1Z"/></svg>
+        <label for="track">You’re enrolled in:</label>
+        <select id="track" name="track">
+          <option value="mixed" selected>All four tracks</option>
+          <option value="sales-ops">Sales Ops &amp; CRM</option>
+          <option value="marketing">Marketing &amp; Copy</option>
+          <option value="creative">Branding &amp; Creative</option>
+          <option value="admin">Executive &amp; Admin</option>
+        </select>
+      </div>
+    </li>
+
+    <li class="step step-3">
+      <p class="step-marker"><span class="node" aria-hidden="true">3</span><span class="step-label">Step 3 · Day 7</span></p>
+      <figure class="work-card">
+        <Image
+          class="work-plate"
+          src={strategyPlate}
+          widths={[1133, 1700, 2266]}
+          sizes="(min-width: 1536px) 1133px, 74vw"
+          alt="Strategy LLC print pieces Morgan designed in 2011: a Jason Wilson business card, the yellow STRATEGY.NEWMEDIA card, a “Come in, we’re open” card back, and a “Thank you for helping us grow” card."
+          loading="lazy"
+        />
+      </figure>
+    </li>
+  </ol>
+</section>
+
+<style>
+  .sequence {
+    --u: calc(min(100vw, 1536px) / 1536);
+    --gold: #ffb21a;
+    --chip: #ffd23f;
+    --card-edge: #ff4fae;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #fbeefa;
+    background: #8a1586 var(--glow) center top / cover no-repeat;
+    padding-block: calc(53 * var(--u)) calc(120 * var(--u));
+  }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .steps {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    width: calc(1536 * var(--u));
+  }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: calc(326 * var(--u)) calc(805 * var(--u)) calc(34 * var(--u)) calc(310 * var(--u)) 1fr;
+    align-items: start;
+  }
+
+  /* The rail: one connector per step, running from its node to the next node. */
+  .step::before {
+    content: '';
+    position: absolute;
+    left: calc(117 * var(--u));
+    width: calc(6 * var(--u));
+    border-radius: 99px;
+    z-index: -1;
+  }
+  .step-1::before {
+    top: calc(66 * var(--u));
+    bottom: calc(-66 * var(--u));
+    left: calc(117 * var(--u));
+    width: calc(6 * var(--u));
+    background: linear-gradient(90deg, #ffb01a, #ffe95a 35%, #fff3a0 50%, #ffe95a 65%, #ffb01a);
+    box-shadow: 0 0 calc(3 * var(--u)) #ffc21a, 0 0 calc(9 * var(--u)) #ff9a0a, 0 0 calc(20 * var(--u)) #ff6a10dd, 0 0 calc(36 * var(--u)) #ff3a2a88;
+  }
+  .step-2::before {
+    top: calc(60 * var(--u));
+    bottom: calc(-145 * var(--u));
+    left: calc(118.5 * var(--u));
+    width: calc(3 * var(--u));
+    background: linear-gradient(#ffc93a, #ffb21a);
+    box-shadow: 0 0 calc(6 * var(--u)) #ffb21acc, 0 0 calc(16 * var(--u)) #ff7a1a88;
+  }
+  .step-3::before {
+    top: calc(183 * var(--u));
+    bottom: calc(-120 * var(--u));
+    left: calc(118.5 * var(--u));
+    width: calc(3 * var(--u));
+    background: repeating-linear-gradient(#ffc93a 0 calc(10 * var(--u)), transparent 0 calc(18 * var(--u)));
+    filter: drop-shadow(0 0 calc(5 * var(--u)) #ffb21a);
+    border-radius: 0;
+  }
+
+  .step-marker {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    padding-left: calc(90 * var(--u));
+    margin: 0;
+  }
+  .node {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(60 * var(--u));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: calc(4 * var(--u)) solid #ffd23a;
+    background: radial-gradient(circle, #d8174f 50%, #b8124f);
+    color: #ffd23a;
+    font: 600 calc(26 * var(--u)) / 1 var(--display);
+    box-shadow: 0 0 calc(6 * var(--u)) #ffe27a, 0 0 calc(18 * var(--u)) #ffa21a, 0 0 calc(40 * var(--u)) #ff4a3a99, inset 0 0 calc(10 * var(--u)) #ff5a2a;
+  }
+  .step-1 .node { background: radial-gradient(circle, #ff2a1f 55%, #e40f2f); }
+  .step-label {
+    color: #ffd84a;
+    font: 700 calc(17.5 * var(--u)) / 1 var(--display);
+    letter-spacing: .085em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 0 calc(6 * var(--u)) #ff9a2a66;
+  }
+
+  /* Step 1: the email */
+  .step-1 .step-marker { margin-top: calc(12 * var(--u)); }
+  .email-card {
+    grid-column: 2;
+    min-height: calc(481 * var(--u));
+    padding: calc(29 * var(--u)) calc(46 * var(--u)) calc(36 * var(--u)) calc(42 * var(--u));
+    border-radius: calc(24 * var(--u));
+    border: 1px solid color-mix(in srgb, var(--card-edge) 70%, transparent);
+    background: linear-gradient(160deg, #4a1252e6, #3a0d45eb);
+    border-color: #ff5fc0b3;
+    box-shadow: calc(-3 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)) #ff5fc0aa, calc(-16 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)) #ff2fa8bb, calc(-36 * var(--u)) calc(44 * var(--u)) calc(100 * var(--u)) #ff1f9a77, calc(-50 * var(--u)) calc(60 * var(--u)) calc(160 * var(--u)) #ff1f9a33;
+    backdrop-filter: blur(6px);
+  }
+  .email-head {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(23 * var(--u));
+    padding-bottom: calc(21 * var(--u));
+    border-bottom: calc(2 * var(--u)) solid #c84bd4;
+  }
+  .email-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: calc(54 * var(--u));
+    aspect-ratio: 1;
+    border-radius: calc(12 * var(--u));
+    background: #7a2a86;
+    border: 1px solid #d48fd8;
+    color: #f7ddf7;
+  }
+  .email-icon svg { width: 58%; }
+  .email-meta {
+    margin: calc(2 * var(--u)) 0 0;
+    font: 400 calc(17 * var(--u)) / 1.5 'Inter Variable', Arial, sans-serif;
+    color: #cf8fd9;
+  }
+  .email-meta div { display: flex; gap: .3em; }
+  .email-meta dt, .email-meta dd { margin: 0; }
+  .email-meta dd { color: #e7b6ef; }
+  .email-meta code, .email-subject, .email-body { font-family: 'Inter Variable', Arial, sans-serif; }
+  .email-time {
+    margin: calc(2 * var(--u)) 0 0 auto;
+    color: #cf8fd9;
+    font-size: calc(17 * var(--u));
+    font-weight: 350;
+  }
+  .email-subject {
+    max-width: calc(640 * var(--u));
+    margin-top: calc(24 * var(--u));
+    font: 600 calc(43 * var(--u)) / 1.12 var(--display);
+    letter-spacing: -.02em;
+    color: #f9e4f6;
+  }
+  .email-body {
+    margin-top: calc(26 * var(--u));
+    max-width: calc(716 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: 1.42;
+    font-weight: 450;
+    color: #fbe9f8;
+  }
+  .email-body p + p { margin-top: calc(12 * var(--u)); }
+  .chip {
+    display: inline-block;
+    padding: calc(1 * var(--u)) calc(9 * var(--u));
+    border-radius: calc(9 * var(--u));
+    border: 1px solid #f0833a66;
+    background: linear-gradient(100deg, #c2561c, #a8421e 45%, #8c3222 80%, #7e2a26);
+    color: #ffe866;
+    font: 500 1em/1.3 'Inter Variable', Arial, sans-serif;
+    text-shadow: 0 0 calc(8 * var(--u)) #ffc23a99;
+    box-shadow: 0 0 calc(8 * var(--u)) #ff7a1ab3, 0 0 calc(22 * var(--u)) #ff5a1f66, inset 0 0 calc(6 * var(--u)) #ffa04a66;
+  }
+
+  .send-pill {
+    grid-column: 4;
+    display: flex;
+    align-items: center;
+    gap: calc(18 * var(--u));
+    margin-top: calc(15 * var(--u));
+    min-height: calc(76 * var(--u));
+    padding: 0 calc(22 * var(--u));
+    border-radius: 999px;
+    border: 1px solid #f39ad8a6;
+    background: #4b1058b3;
+    box-shadow: calc(-3 * var(--u)) calc(3 * var(--u)) calc(10 * var(--u)) #ff4fb866, calc(-8 * var(--u)) calc(10 * var(--u)) calc(30 * var(--u)) #ff2fa833;
+  }
+  .send-icon {
+    flex: none;
+    width: calc(38 * var(--u));
+    color: #ffd23a;
+    padding-right: calc(18 * var(--u));
+    box-sizing: content-box;
+    border-right: 1px solid #e5b7e766;
+  }
+  .send-pill p { font-size: calc(17 * var(--u)); line-height: 1.38; color: #f6ddf6; }
+
+  /* Step 2: the branch */
+  .step-2 { margin-top: calc(52 * var(--u)); }
+  .step-2 .step-label, .step-3 .step-label { position: relative; top: calc(6 * var(--u)); }
+  .enrolled {
+    grid-column: 2 / span 2;
+    justify-self: start;
+    display: flex;
+    align-items: center;
+    gap: calc(10 * var(--u));
+    margin-top: calc(4 * var(--u));
+    margin-left: calc(2 * var(--u));
+    min-height: calc(50 * var(--u));
+    padding: 0 calc(16 * var(--u)) 0 calc(18 * var(--u));
+    border-radius: 999px;
+    border: 1px solid #d77fd08c;
+    background: #7a1276b8;
+    color: #f7ddf7;
+    font-size: calc(17 * var(--u));
+  }
+  .enrolled-icon { width: calc(24 * var(--u)); padding-right: calc(12 * var(--u)); box-sizing: content-box; border-right: 1px solid #f7ddf75c; color: #f2c6ee; }
+  .enrolled label { white-space: nowrap; }
+  .enrolled select {
+    appearance: none;
+    border: 0;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f7ddf7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center / 1.05em no-repeat;
+    color: #fff;
+    font: 500 1em/1.2 'Inter Variable', Arial, sans-serif;
+    padding: .35em 1.5em .35em .1em;
+    margin-left: -.2em;
+    cursor: pointer;
+  }
+  .enrolled select option { color: var(--ink); }
+  .enrolled:focus-within { outline: 3px solid #ffd23f; outline-offset: 3px; }
+  .enrolled select:focus-visible { outline: none; }
+
+  /* Step 3: the work */
+  .step-3 { margin-top: calc(22 * var(--u)); }
+  .step-3 .step-marker { margin-top: calc(123 * var(--u)); }
+  .work-card {
+    grid-column: 2 / span 4;
+    position: relative;
+    width: calc(1133 * var(--u));
+    height: calc(286 * var(--u));
+    margin: 0 0 0 calc(2 * var(--u));
+    border-radius: calc(24 * var(--u));
+    border: 1px solid #d77fd066;
+    background:
+      radial-gradient(ellipse 60% 90% at 30% 100%, #e0138fdd, transparent 70%),
+      radial-gradient(ellipse 50% 70% at 0% 0%, #3c0a4acc, transparent 70%),
+      linear-gradient(120deg, #5e0f6c, #8c0d84 45%, #a00c88 60%, #6a1a9a);
+    box-shadow: 0 0 calc(30 * var(--u)) #ff3fae33;
+    overflow: hidden;
+  }
+  .work-plate {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>
+
+<script>
+  // On /home/ the desk hero owns the Pause Animation control. When this section renders without
+  // it (the build preview), wire the same control so the page's motion can still be paused.
+  const control = document.querySelector<HTMLButtonElement>('.nav-motion-control');
+  if (control && !document.querySelector('.desk-hero')) {
+    let paused = false;
+    control.hidden = false;
+    control.addEventListener('click', () => {
+      paused = !paused;
+      control.textContent = paused ? 'Play Animation' : 'Pause Animation';
+      control.setAttribute('aria-pressed', String(paused));
+      document.documentElement.toggleAttribute('data-motion-paused', paused);
+    });
+  }
+</script>

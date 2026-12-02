@@ -1,0 +1,1757 @@
+{
+  "tool": "comp-spec",
+  "version": 1,
+  "createdAt": "2026-12-02T14:55:58.083Z",
+  "comp": ".impeccable/mocks/decision/r2-the-sequence.png",
+  "warnings": [
+    "region masthead: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region ground-glow: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region email-card: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region send-pill: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region step2-card: \"container\": true set in the regions file (the region-size refusal is overridden: one undivided element)",
+    "region step2-card: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)",
+    "region strategy-plate: \"bleed\": true set in the regions file (the clipped-artwork refusal is overridden: the page crops it there)"
+  ],
+  "uncoveredInkCells": [],
+  "compSize": {
+    "width": 1536,
+    "height": 1024
+  },
+  "aspect": 1.5,
+  "orientation": "landscape",
+  "palette": [
+    {
+      "hex": "#531357",
+      "coverage": 0.3714
+    },
+    {
+      "hex": "#8a188c",
+      "coverage": 0.2839
+    },
+    {
+      "hex": "#b51588",
+      "coverage": 0.173
+    },
+    {
+      "hex": "#71269f",
+      "coverage": 0.0888
+    },
+    {
+      "hex": "#f8b315",
+      "coverage": 0.0829
+    }
+  ],
+  "bands": [
+    {
+      "y": 0.0471,
+      "strength": 0.3039
+    },
+    {
+      "y": 0.0824,
+      "strength": 0.4967
+    },
+    {
+      "y": 0.1294,
+      "strength": 0.4071
+    },
+    {
+      "y": 0.1647,
+      "strength": 0.2623
+    },
+    {
+      "y": 0.2706,
+      "strength": 0.478
+    },
+    {
+      "y": 0.2941,
+      "strength": 0.4363
+    },
+    {
+      "y": 0.3176,
+      "strength": 0.3327
+    },
+    {
+      "y": 0.3412,
+      "strength": 0.3184
+    },
+    {
+      "y": 0.4471,
+      "strength": 0.3138
+    },
+    {
+      "y": 0.5294,
+      "strength": 0.207
+    },
+    {
+      "y": 0.6,
+      "strength": 0.4665
+    }
+  ],
+  "regions": [
+    {
+      "id": "masthead",
+      "kind": "chrome",
+      "note": "plum masthead bar with bottom hairline",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 0.0781
+      },
+      "px": {
+        "x": 0,
+        "y": 0,
+        "w": 1536,
+        "h": 80
+      },
+      "aspect": 19.2,
+      "palette": [
+        {
+          "hex": "#581858",
+          "coverage": 0.9666
+        },
+        {
+          "hex": "#f780a1",
+          "coverage": 0.0131
+        },
+        {
+          "hex": "#f69914",
+          "coverage": 0.0083
+        },
+        {
+          "hex": "#732658",
+          "coverage": 0.0063
+        },
+        {
+          "hex": "#a0513c",
+          "coverage": 0.0058
+        }
+      ],
+      "detail": {
+        "energy": 15.3364
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": true
+      }
+    },
+    {
+      "id": "wordmark",
+      "kind": "text",
+      "note": "orange star badge and MORGAN ESCOTT wordmark",
+      "grid": null,
+      "box": {
+        "x": 0.0651,
+        "y": 0.0156,
+        "w": 0.1745,
+        "h": 0.0449
+      },
+      "px": {
+        "x": 100,
+        "y": 16,
+        "w": 268,
+        "h": 46
+      },
+      "aspect": 5.8261,
+      "palette": [
+        {
+          "hex": "#581859",
+          "coverage": 0.6931
+        },
+        {
+          "hex": "#f57ca0",
+          "coverage": 0.1171
+        },
+        {
+          "hex": "#963872",
+          "coverage": 0.0857
+        },
+        {
+          "hex": "#f89a10",
+          "coverage": 0.07
+        },
+        {
+          "hex": "#cd5789",
+          "coverage": 0.0343
+        }
+      ],
+      "detail": {
+        "energy": 36.675
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 12,
+          "capHeightPx": 21,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.7633,
+          "advTall": 0.7633,
+          "advX": null,
+          "gap": 0.0477,
+          "xRatio": 0.8235,
+          "stemW": 0.1873,
+          "contrast": 1.2555,
+          "serif": 0.9577,
+          "densTall": 0.5786,
+          "densX": null,
+          "weight": 0.5786
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "nav-links",
+      "kind": "text",
+      "note": "nav links Work About Experience Résumé Testimonials in marigold",
+      "grid": null,
+      "box": {
+        "x": 0.4004,
+        "y": 0.0254,
+        "w": 0.3288,
+        "h": 0.0273
+      },
+      "px": {
+        "x": 615,
+        "y": 26,
+        "w": 505,
+        "h": 28
+      },
+      "aspect": 18.0357,
+      "palette": [
+        {
+          "hex": "#581758",
+          "coverage": 0.8855
+        },
+        {
+          "hex": "#f7af27",
+          "coverage": 0.038
+        },
+        {
+          "hex": "#f8cd1d",
+          "coverage": 0.029
+        },
+        {
+          "hex": "#cc7032",
+          "coverage": 0.0264
+        },
+        {
+          "hex": "#823642",
+          "coverage": 0.0212
+        }
+      ],
+      "detail": {
+        "energy": 35.5722
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 37,
+          "capHeightPx": 12.9,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6595,
+          "advTall": 0.5819,
+          "advX": 0.6595,
+          "gap": 0.1164,
+          "xRatio": 0.7208,
+          "stemW": 0.1914,
+          "contrast": 1.0928,
+          "serif": null,
+          "densTall": 0.5986,
+          "densX": 0.6158,
+          "weight": 0.5986
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "nav-cta",
+      "kind": "control",
+      "note": "Let's talk outlined pill button with arrow",
+      "grid": null,
+      "box": {
+        "x": 0.7487,
+        "y": 0.0195,
+        "w": 0.0794,
+        "h": 0.0391
+      },
+      "px": {
+        "x": 1150,
+        "y": 20,
+        "w": 122,
+        "h": 40
+      },
+      "aspect": 3.05,
+      "palette": [
+        {
+          "hex": "#571858",
+          "coverage": 0.7798
+        },
+        {
+          "hex": "#d47829",
+          "coverage": 0.0826
+        },
+        {
+          "hex": "#844445",
+          "coverage": 0.0697
+        },
+        {
+          "hex": "#f5a821",
+          "coverage": 0.044
+        },
+        {
+          "hex": "#4f0d69",
+          "coverage": 0.0239
+        }
+      ],
+      "detail": {
+        "energy": 19.9034
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "nav-pause",
+      "kind": "control",
+      "note": "Pause Animation small outlined pill",
+      "grid": null,
+      "box": {
+        "x": 0.8496,
+        "y": 0.0215,
+        "w": 0.0846,
+        "h": 0.0352
+      },
+      "px": {
+        "x": 1305,
+        "y": 22,
+        "w": 130,
+        "h": 36
+      },
+      "aspect": 3.6111,
+      "palette": [
+        {
+          "hex": "#59175c",
+          "coverage": 0.9155
+        },
+        {
+          "hex": "#f7eef7",
+          "coverage": 0.025
+        },
+        {
+          "hex": "#a776aa",
+          "coverage": 0.025
+        },
+        {
+          "hex": "#e8c5e4",
+          "coverage": 0.0211
+        },
+        {
+          "hex": "#864188",
+          "coverage": 0.0134
+        }
+      ],
+      "detail": {
+        "energy": 25.4331
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": false,
+        "rules": false
+      }
+    },
+    {
+      "id": "ground-glow",
+      "kind": "image",
+      "note": "lit ground: hot magenta glow on the left fading to violet and blue on the right, no ink",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0,
+        "y": 0.0781,
+        "w": 1,
+        "h": 0.9219
+      },
+      "px": {
+        "x": 0,
+        "y": 80,
+        "w": 1536,
+        "h": 944
+      },
+      "aspect": 1.6271,
+      "palette": [
+        {
+          "hex": "#871587",
+          "coverage": 0.3565
+        },
+        {
+          "hex": "#501256",
+          "coverage": 0.2769
+        },
+        {
+          "hex": "#b51588",
+          "coverage": 0.1861
+        },
+        {
+          "hex": "#71269f",
+          "coverage": 0.0933
+        },
+        {
+          "hex": "#f8b315",
+          "coverage": 0.0871
+        }
+      ],
+      "detail": {
+        "energy": 17.0115
+      },
+      "medium": "raster",
+      "plate": "assets/plates/ground-glow.png",
+      "text": null
+    },
+    {
+      "id": "rail-line",
+      "kind": "chrome",
+      "note": "glowing marigold-to-red vertical rail line, dashed below step 3",
+      "grid": null,
+      "box": {
+        "x": 0.0521,
+        "y": 0.1953,
+        "w": 0.0104,
+        "h": 0.8047
+      },
+      "px": {
+        "x": 80,
+        "y": 200,
+        "w": 16,
+        "h": 824
+      },
+      "aspect": 0.0194,
+      "palette": [
+        {
+          "hex": "#f85d43",
+          "coverage": 0.3177
+        },
+        {
+          "hex": "#f8e957",
+          "coverage": 0.2623
+        },
+        {
+          "hex": "#f87e39",
+          "coverage": 0.22
+        },
+        {
+          "hex": "#cb2563",
+          "coverage": 0.1046
+        },
+        {
+          "hex": "#ac1978",
+          "coverage": 0.0954
+        }
+      ],
+      "detail": {
+        "energy": 2.1143
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "node-1",
+      "kind": "chrome",
+      "note": "lit red step node numbered 1 with marigold ring glow",
+      "grid": null,
+      "box": {
+        "x": 0.0378,
+        "y": 0.1416,
+        "w": 0.0391,
+        "h": 0.0586
+      },
+      "px": {
+        "x": 58,
+        "y": 145,
+        "w": 60,
+        "h": 60
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#f40c1a",
+          "coverage": 0.532
+        },
+        {
+          "hex": "#f85055",
+          "coverage": 0.1922
+        },
+        {
+          "hex": "#f8d737",
+          "coverage": 0.1309
+        },
+        {
+          "hex": "#f7316d",
+          "coverage": 0.1031
+        },
+        {
+          "hex": "#f86d3c",
+          "coverage": 0.0418
+        }
+      ],
+      "detail": {
+        "energy": 8.3223
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "node-2",
+      "kind": "chrome",
+      "note": "queued step node numbered 2, ringed",
+      "grid": null,
+      "box": {
+        "x": 0.0378,
+        "y": 0.6465,
+        "w": 0.0391,
+        "h": 0.0586
+      },
+      "px": {
+        "x": 58,
+        "y": 662,
+        "w": 60,
+        "h": 60
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#e83544",
+          "coverage": 0.4164
+        },
+        {
+          "hex": "#d3214c",
+          "coverage": 0.3286
+        },
+        {
+          "hex": "#f8e355",
+          "coverage": 0.1501
+        },
+        {
+          "hex": "#f6813a",
+          "coverage": 0.0567
+        },
+        {
+          "hex": "#d72970",
+          "coverage": 0.0482
+        }
+      ],
+      "detail": {
+        "energy": 9.6479
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "node-3",
+      "kind": "chrome",
+      "note": "queued step node numbered 3, ringed",
+      "grid": null,
+      "box": {
+        "x": 0.0378,
+        "y": 0.8408,
+        "w": 0.0391,
+        "h": 0.0586
+      },
+      "px": {
+        "x": 58,
+        "y": 861,
+        "w": 60,
+        "h": 60
+      },
+      "aspect": 1,
+      "palette": [
+        {
+          "hex": "#c1205c",
+          "coverage": 0.4914
+        },
+        {
+          "hex": "#d82f50",
+          "coverage": 0.26
+        },
+        {
+          "hex": "#f8df55",
+          "coverage": 0.1143
+        },
+        {
+          "hex": "#e44843",
+          "coverage": 0.0686
+        },
+        {
+          "hex": "#bd2178",
+          "coverage": 0.0657
+        }
+      ],
+      "detail": {
+        "energy": 10.2264
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "step1-label",
+      "kind": "text",
+      "note": "STEP 1 · DAY 0 marigold caps",
+      "grid": null,
+      "box": {
+        "x": 0.0872,
+        "y": 0.1602,
+        "w": 0.0938,
+        "h": 0.0215
+      },
+      "px": {
+        "x": 134,
+        "y": 164,
+        "w": 144,
+        "h": 22
+      },
+      "aspect": 6.5455,
+      "palette": [
+        {
+          "hex": "#c01489",
+          "coverage": 0.738
+        },
+        {
+          "hex": "#f8c627",
+          "coverage": 0.1014
+        },
+        {
+          "hex": "#e21687",
+          "coverage": 0.0732
+        },
+        {
+          "hex": "#cd2c67",
+          "coverage": 0.0507
+        },
+        {
+          "hex": "#d84257",
+          "coverage": 0.0366
+        }
+      ],
+      "detail": {
+        "energy": 28.2968
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 10,
+          "capHeightPx": 12.7,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.7502,
+          "advTall": 0.7502,
+          "advX": null,
+          "gap": 0.2764,
+          "xRatio": 0.7811,
+          "stemW": 0.2089,
+          "contrast": 1.0989,
+          "serif": 0.4539,
+          "densTall": 0.5599,
+          "densX": null,
+          "weight": 0.5599
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "step2-label",
+      "kind": "text",
+      "note": "STEP 2 · DAY 3 marigold caps",
+      "grid": null,
+      "box": {
+        "x": 0.0872,
+        "y": 0.665,
+        "w": 0.0938,
+        "h": 0.0215
+      },
+      "px": {
+        "x": 134,
+        "y": 681,
+        "w": 144,
+        "h": 22
+      },
+      "aspect": 6.5455,
+      "palette": [
+        {
+          "hex": "#a61688",
+          "coverage": 0.7422
+        },
+        {
+          "hex": "#bc1d78",
+          "coverage": 0.0963
+        },
+        {
+          "hex": "#f8c231",
+          "coverage": 0.068
+        },
+        {
+          "hex": "#c1405c",
+          "coverage": 0.051
+        },
+        {
+          "hex": "#f8de27",
+          "coverage": 0.0425
+        }
+      ],
+      "detail": {
+        "energy": 30.0701
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 10,
+          "capHeightPx": 12.6,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.7131,
+          "advTall": 0.7131,
+          "advX": null,
+          "gap": 0.2773,
+          "xRatio": null,
+          "stemW": 0.2138,
+          "contrast": 1.0951,
+          "serif": null,
+          "densTall": 0.575,
+          "densX": null,
+          "weight": 0.575
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "step3-label",
+      "kind": "text",
+      "note": "STEP 3 · DAY 7 marigold caps",
+      "grid": null,
+      "box": {
+        "x": 0.0872,
+        "y": 0.8594,
+        "w": 0.0938,
+        "h": 0.0215
+      },
+      "px": {
+        "x": 134,
+        "y": 880,
+        "w": 144,
+        "h": 22
+      },
+      "aspect": 6.5455,
+      "palette": [
+        {
+          "hex": "#8d177d",
+          "coverage": 0.8167
+        },
+        {
+          "hex": "#f8d22f",
+          "coverage": 0.0861
+        },
+        {
+          "hex": "#d97846",
+          "coverage": 0.0361
+        },
+        {
+          "hex": "#9d2967",
+          "coverage": 0.0333
+        },
+        {
+          "hex": "#be4850",
+          "coverage": 0.0278
+        }
+      ],
+      "detail": {
+        "energy": 31.0431
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 10,
+          "capHeightPx": 13,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.6937,
+          "advTall": 0.6937,
+          "advX": null,
+          "gap": 0.2312,
+          "xRatio": null,
+          "stemW": 0.2144,
+          "contrast": 1.1411,
+          "serif": null,
+          "densTall": 0.6072,
+          "densX": null,
+          "weight": 0.6072
+        },
+        "widthClass": "normal",
+        "weightClass": "bold"
+      }
+    },
+    {
+      "id": "email-card",
+      "kind": "chrome",
+      "note": "translucent plum email card with rounded corners and magenta edge glow",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.2122,
+        "y": 0.1299,
+        "w": 0.5241,
+        "h": 0.4697
+      },
+      "px": {
+        "x": 326,
+        "y": 133,
+        "w": 805,
+        "h": 481
+      },
+      "aspect": 1.6736,
+      "palette": [
+        {
+          "hex": "#4e1354",
+          "coverage": 0.8597
+        },
+        {
+          "hex": "#680e6b",
+          "coverage": 0.0561
+        },
+        {
+          "hex": "#f7eff6",
+          "coverage": 0.042
+        },
+        {
+          "hex": "#6a134f",
+          "coverage": 0.0236
+        },
+        {
+          "hex": "#a24326",
+          "coverage": 0.0186
+        }
+      ],
+      "detail": {
+        "energy": 29.1003
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "email-icon",
+      "kind": "chrome",
+      "note": "envelope icon in a rounded violet tile",
+      "grid": null,
+      "box": {
+        "x": 0.2396,
+        "y": 0.1582,
+        "w": 0.0358,
+        "h": 0.0527
+      },
+      "px": {
+        "x": 368,
+        "y": 162,
+        "w": 55,
+        "h": 54
+      },
+      "aspect": 1.0185,
+      "palette": [
+        {
+          "hex": "#8d2a8c",
+          "coverage": 0.8042
+        },
+        {
+          "hex": "#490e4b",
+          "coverage": 0.1098
+        },
+        {
+          "hex": "#f8edf8",
+          "coverage": 0.0564
+        },
+        {
+          "hex": "#ebbbeb",
+          "coverage": 0.0178
+        },
+        {
+          "hex": "#641464",
+          "coverage": 0.0119
+        }
+      ],
+      "detail": {
+        "energy": 8.4429
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "email-meta",
+      "kind": "text",
+      "note": "From and To header lines, small pink",
+      "grid": null,
+      "box": {
+        "x": 0.2904,
+        "y": 0.1592,
+        "w": 0.1367,
+        "h": 0.0488
+      },
+      "px": {
+        "x": 446,
+        "y": 163,
+        "w": 210,
+        "h": 50
+      },
+      "aspect": 4.2,
+      "palette": [
+        {
+          "hex": "#4c1152",
+          "coverage": 0.8079
+        },
+        {
+          "hex": "#8e4192",
+          "coverage": 0.0666
+        },
+        {
+          "hex": "#e2a4e3",
+          "coverage": 0.0572
+        },
+        {
+          "hex": "#d78cde",
+          "coverage": 0.047
+        },
+        {
+          "hex": "#b06eb4",
+          "coverage": 0.0213
+        }
+      ],
+      "detail": {
+        "energy": 40.1267
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 38,
+          "capHeightPx": 12.5,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6803,
+          "advTall": 0.4807,
+          "advX": 0.681,
+          "gap": 0.12,
+          "xRatio": 0.74,
+          "stemW": 0.1836,
+          "contrast": 1.0776,
+          "serif": 0.4361,
+          "densTall": 0.4986,
+          "densX": 0.5666,
+          "weight": 0.4986
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "email-time",
+      "kind": "text",
+      "note": "send time small pink",
+      "grid": null,
+      "box": {
+        "x": 0.6602,
+        "y": 0.1602,
+        "w": 0.0469,
+        "h": 0.0215
+      },
+      "px": {
+        "x": 1014,
+        "y": 164,
+        "w": 72,
+        "h": 22
+      },
+      "aspect": 3.2727,
+      "palette": [
+        {
+          "hex": "#4f155a",
+          "coverage": 0.7917
+        },
+        {
+          "hex": "#cb83d6",
+          "coverage": 0.125
+        },
+        {
+          "hex": "#792d87",
+          "coverage": 0.0625
+        },
+        {
+          "hex": "#905098",
+          "coverage": 0.0104
+        },
+        {
+          "hex": "#c068d8",
+          "coverage": 0.0104
+        }
+      ],
+      "detail": {
+        "energy": 17.0286
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 1,
+          "glyphs": 7,
+          "capHeightPx": 12.2,
+          "inkIsDark": false,
+          "allCaps": true,
+          "advance": 0.7625,
+          "advTall": 0.7761,
+          "advX": null,
+          "gap": 0.1225,
+          "xRatio": null,
+          "stemW": 0.1746,
+          "contrast": 1.0265,
+          "serif": 0.7481,
+          "densTall": 0.4972,
+          "densX": null,
+          "weight": 0.4972
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "email-rule",
+      "kind": "chrome",
+      "note": "thin hairline divider under the email header",
+      "grid": null,
+      "box": {
+        "x": 0.2396,
+        "y": 0.2275,
+        "w": 0.4661,
+        "h": 0.0049
+      },
+      "px": {
+        "x": 368,
+        "y": 233,
+        "w": 716,
+        "h": 5
+      },
+      "aspect": 143.2,
+      "palette": [
+        {
+          "hex": "#4c1856",
+          "coverage": 0.5021
+        },
+        {
+          "hex": "#973d98",
+          "coverage": 0.4979
+        }
+      ],
+      "detail": {
+        "energy": 22.7638
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": true
+      }
+    },
+    {
+      "id": "email-subject",
+      "kind": "text",
+      "note": "email subject set at headline scale, white bold display, two lines",
+      "grid": null,
+      "box": {
+        "x": 0.2396,
+        "y": 0.2559,
+        "w": 0.3971,
+        "h": 0.0938
+      },
+      "px": {
+        "x": 368,
+        "y": 262,
+        "w": 610,
+        "h": 96
+      },
+      "aspect": 6.3542,
+      "palette": [
+        {
+          "hex": "#4d1151",
+          "coverage": 0.7618
+        },
+        {
+          "hex": "#f8edf6",
+          "coverage": 0.1707
+        },
+        {
+          "hex": "#711556",
+          "coverage": 0.0317
+        },
+        {
+          "hex": "#df94c1",
+          "coverage": 0.0192
+        },
+        {
+          "hex": "#eeb1d0",
+          "coverage": 0.0166
+        }
+      ],
+      "detail": {
+        "energy": 88.6022
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 43,
+          "capHeightPx": 31.1,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6597,
+          "advTall": 0.6202,
+          "advX": 0.6855,
+          "gap": 0.0952,
+          "xRatio": 0.7097,
+          "stemW": 0.1894,
+          "contrast": 1.1795,
+          "serif": null,
+          "densTall": 0.5244,
+          "densX": 0.6054,
+          "weight": 0.5244
+        },
+        "widthClass": "normal",
+        "weightClass": "medium",
+        "chosen": {
+          "family": "Asta Sans",
+          "weight": 700,
+          "fontSizePx": 43,
+          "source": "index",
+          "fp": {
+            "lines": 1,
+            "glyphs": 31,
+            "capHeightPx": 30.9,
+            "inkIsDark": true,
+            "allCaps": false,
+            "advance": 0.6473,
+            "advTall": 0.4207,
+            "advX": 0.6796,
+            "gap": 0.1295,
+            "xRatio": 0.7266,
+            "stemW": 0.1882,
+            "contrast": 1.1737,
+            "serif": 0.9897,
+            "densTall": 0.5659,
+            "densX": 0.6286,
+            "weight": 0.5659
+          },
+          "stamp": "14d1d502b7a7"
+        }
+      }
+    },
+    {
+      "id": "email-body",
+      "kind": "text",
+      "note": "email body copy in white with inline merge fields",
+      "grid": null,
+      "box": {
+        "x": 0.2396,
+        "y": 0.373,
+        "w": 0.4167,
+        "h": 0.1875
+      },
+      "px": {
+        "x": 368,
+        "y": 382,
+        "w": 640,
+        "h": 192
+      },
+      "aspect": 3.3333,
+      "palette": [
+        {
+          "hex": "#4f1355",
+          "coverage": 0.8188
+        },
+        {
+          "hex": "#a24427",
+          "coverage": 0.0635
+        },
+        {
+          "hex": "#f7f3f6",
+          "coverage": 0.0468
+        },
+        {
+          "hex": "#6c194e",
+          "coverage": 0.0391
+        },
+        {
+          "hex": "#8d2d37",
+          "coverage": 0.0319
+        }
+      ],
+      "detail": {
+        "energy": 39.1959
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 5,
+          "glyphs": 170,
+          "capHeightPx": 16.2,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.6378,
+          "advTall": 0.4676,
+          "advX": 0.6425,
+          "gap": 0.1215,
+          "xRatio": 0.727,
+          "stemW": 0.1611,
+          "contrast": 1.0399,
+          "serif": 0.6036,
+          "densTall": 0.5005,
+          "densX": 0.5519,
+          "weight": 0.5005
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "chip-1",
+      "kind": "chrome",
+      "note": "glowing marigold merge-field chip inline",
+      "grid": null,
+      "box": {
+        "x": 0.2565,
+        "y": 0.3721,
+        "w": 0.1563,
+        "h": 0.0371
+      },
+      "px": {
+        "x": 394,
+        "y": 381,
+        "w": 240,
+        "h": 38
+      },
+      "aspect": 6.3158,
+      "palette": [
+        {
+          "hex": "#a54223",
+          "coverage": 0.4298
+        },
+        {
+          "hex": "#862836",
+          "coverage": 0.3204
+        },
+        {
+          "hex": "#f8ed67",
+          "coverage": 0.1017
+        },
+        {
+          "hex": "#6f1948",
+          "coverage": 0.0917
+        },
+        {
+          "hex": "#92362e",
+          "coverage": 0.0564
+        }
+      ],
+      "detail": {
+        "energy": 41.5625
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "chip-2",
+      "kind": "chrome",
+      "note": "glowing marigold merge-field chip inline",
+      "grid": null,
+      "box": {
+        "x": 0.4609,
+        "y": 0.4189,
+        "w": 0.1263,
+        "h": 0.0371
+      },
+      "px": {
+        "x": 708,
+        "y": 429,
+        "w": 194,
+        "h": 38
+      },
+      "aspect": 5.1053,
+      "palette": [
+        {
+          "hex": "#a24526",
+          "coverage": 0.4987
+        },
+        {
+          "hex": "#7a2548",
+          "coverage": 0.1602
+        },
+        {
+          "hex": "#953837",
+          "coverage": 0.1354
+        },
+        {
+          "hex": "#bc5a1e",
+          "coverage": 0.1094
+        },
+        {
+          "hex": "#f8f573",
+          "coverage": 0.0964
+        }
+      ],
+      "detail": {
+        "energy": 33.3106
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "send-pill",
+      "kind": "chrome",
+      "note": "outlined rounded send readout pill",
+      "grid": null,
+      "container": true,
+      "box": {
+        "x": 0.7585,
+        "y": 0.1445,
+        "w": 0.2018,
+        "h": 0.0742
+      },
+      "px": {
+        "x": 1165,
+        "y": 148,
+        "w": 310,
+        "h": 76
+      },
+      "aspect": 4.0789,
+      "palette": [
+        {
+          "hex": "#5f1767",
+          "coverage": 0.8172
+        },
+        {
+          "hex": "#8a1986",
+          "coverage": 0.103
+        },
+        {
+          "hex": "#b148b6",
+          "coverage": 0.0379
+        },
+        {
+          "hex": "#efc7f0",
+          "coverage": 0.0223
+        },
+        {
+          "hex": "#bb7bc0",
+          "coverage": 0.0196
+        }
+      ],
+      "detail": {
+        "energy": 35.1859
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "send-icon",
+      "kind": "chrome",
+      "note": "marigold paper-plane icon",
+      "grid": null,
+      "box": {
+        "x": 0.7708,
+        "y": 0.1641,
+        "w": 0.0234,
+        "h": 0.0332
+      },
+      "px": {
+        "x": 1184,
+        "y": 168,
+        "w": 36,
+        "h": 34
+      },
+      "aspect": 1.0588,
+      "palette": [
+        {
+          "hex": "#5f1862",
+          "coverage": 0.7163
+        },
+        {
+          "hex": "#f8da57",
+          "coverage": 0.1986
+        },
+        {
+          "hex": "#bb7b58",
+          "coverage": 0.0426
+        },
+        {
+          "hex": "#934353",
+          "coverage": 0.0213
+        },
+        {
+          "hex": "#e8a353",
+          "coverage": 0.0213
+        }
+      ],
+      "detail": {
+        "energy": 6.7949
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "send-text",
+      "kind": "text",
+      "note": "send readout text, two lines",
+      "grid": null,
+      "box": {
+        "x": 0.8125,
+        "y": 0.1592,
+        "w": 0.1335,
+        "h": 0.043
+      },
+      "px": {
+        "x": 1248,
+        "y": 163,
+        "w": 205,
+        "h": 44
+      },
+      "aspect": 4.6591,
+      "palette": [
+        {
+          "hex": "#5e1768",
+          "coverage": 0.8267
+        },
+        {
+          "hex": "#f6ddf6",
+          "coverage": 0.0507
+        },
+        {
+          "hex": "#e5b7e7",
+          "coverage": 0.0466
+        },
+        {
+          "hex": "#bd7fbe",
+          "coverage": 0.0415
+        },
+        {
+          "hex": "#82398a",
+          "coverage": 0.0344
+        }
+      ],
+      "detail": {
+        "energy": 54.4649
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      },
+      "type": {
+        "comp": {
+          "lines": 2,
+          "glyphs": 34,
+          "capHeightPx": 12.3,
+          "inkIsDark": false,
+          "allCaps": false,
+          "advance": 0.683,
+          "advTall": 0.683,
+          "advX": 0.683,
+          "gap": 0.1013,
+          "xRatio": 0.7327,
+          "stemW": 0.1948,
+          "contrast": 1.1147,
+          "serif": 0.5776,
+          "densTall": 0.5221,
+          "densX": 0.609,
+          "weight": 0.5221
+        },
+        "widthClass": "normal",
+        "weightClass": "medium"
+      }
+    },
+    {
+      "id": "enrolled",
+      "kind": "control",
+      "note": "You're enrolled in track select pill with stack icon and chevron",
+      "grid": null,
+      "box": {
+        "x": 0.2135,
+        "y": 0.6504,
+        "w": 0.2474,
+        "h": 0.0488
+      },
+      "px": {
+        "x": 328,
+        "y": 666,
+        "w": 380,
+        "h": 50
+      },
+      "aspect": 7.6,
+      "palette": [
+        {
+          "hex": "#7f1078",
+          "coverage": 0.8508
+        },
+        {
+          "hex": "#b2269b",
+          "coverage": 0.0887
+        },
+        {
+          "hex": "#f7ddf7",
+          "coverage": 0.021
+        },
+        {
+          "hex": "#bd65b4",
+          "coverage": 0.02
+        },
+        {
+          "hex": "#e4a1dd",
+          "coverage": 0.0195
+        }
+      ],
+      "detail": {
+        "energy": 33.1486
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "step2-card",
+      "kind": "chrome",
+      "note": "translucent plum card for step 2, top corners rounded",
+      "grid": null,
+      "container": true,
+      "bleed": true,
+      "box": {
+        "x": 0.2135,
+        "y": 0.7207,
+        "w": 0.7376,
+        "h": 0.2793
+      },
+      "px": {
+        "x": 328,
+        "y": 738,
+        "w": 1133,
+        "h": 286
+      },
+      "aspect": 3.9615,
+      "palette": [
+        {
+          "hex": "#78107c",
+          "coverage": 0.4178
+        },
+        {
+          "hex": "#f8b314",
+          "coverage": 0.3487
+        },
+        {
+          "hex": "#ab0c85",
+          "coverage": 0.117
+        },
+        {
+          "hex": "#251425",
+          "coverage": 0.0961
+        },
+        {
+          "hex": "#101013",
+          "coverage": 0.0205
+        }
+      ],
+      "detail": {
+        "energy": 15.1103
+      },
+      "medium": "semantic",
+      "plate": null,
+      "text": null,
+      "surface": {
+        "flat": true,
+        "rules": false
+      }
+    },
+    {
+      "id": "strategy-plate",
+      "kind": "plate",
+      "note": "Strategy LLC yellow and black business cards photographed under neon light",
+      "grid": null,
+      "bleed": true,
+      "box": {
+        "x": 0.3008,
+        "y": 0.7227,
+        "w": 0.4792,
+        "h": 0.2773
+      },
+      "px": {
+        "x": 462,
+        "y": 740,
+        "w": 736,
+        "h": 284
+      },
+      "aspect": 2.5915,
+      "palette": [
+        {
+          "hex": "#f8b314",
+          "coverage": 0.5355
+        },
+        {
+          "hex": "#890a7d",
+          "coverage": 0.2366
+        },
+        {
+          "hex": "#241425",
+          "coverage": 0.1459
+        },
+        {
+          "hex": "#b50b82",
+          "coverage": 0.0511
+        },
+        {
+          "hex": "#100f13",
+          "coverage": 0.0309
+        }
+      ],
+      "detail": {
+        "energy": 17.5648
+      },
+      "medium": "raster",
+      "plate": "assets/plates/strategy-plate.png",
+      "text": null
+    }
+  ],
+  "compSha256": "b8670f28a6fddb2a10263140811fd6b82d2e0411d7bb7ca4ea80350371850a2f",
+  "regionsSource": {
+    "path": ".impeccable/build/regions.json",
+    "sha256": "88b38753491e420559b87f9cc7f844d27f0567db5f3d77feb44766cd9a2cea9c"
+  }
+}

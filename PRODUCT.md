@@ -78,8 +78,10 @@ morganescott.com is Morgan's portfolio and résumé. A visitor should come away 
   - HubSpot Email Marketing Software certification (2026).
   - Vidyard Video for Sales certification (2021).
 - **Imagery:** the profile photo (`public/morgan-profile.webp`) and the desk/ink media in `public/neon/`.
+- **Design work samples** (inventoried in `.impeccable/work-inventory.md`): employer work from Element 8 / Strategy LLC (the Strategy brand system, client logos, collateral), Unisource, USitek (Bak USA signage), Callahan Creek and the Lied Center, plus freelance spec and design-contest entries. Morgan confirmed (2026-12-01) that all of it, client names and logos included, is cleared to show; it has appeared in her past portfolios. Label the freelance pieces as spec or contest work, never as paid client engagements. Exclude anything carrying a stock watermark (the Rover banners and the "hb" birthday cards).
+- **Copy archive:** `~/Downloads/PreviousPortfolios/Morgan Escott Portfolio Copy Archive.md` holds the full text of the earlier copyfol.io site and its ten case studies, including the email copy with its merge-field and conditional logic.
 - **Absent, so don't fabricate:**
-  - There are no client logos cleared for use. Most case studies have no real work samples or screenshots.
+  - Most of the sales and lifecycle case studies have no screenshots of the live work; their evidence is the copy itself.
   - The `public/blog-placeholder-*` and `placeholder.jpeg` files are starter leftovers, not evidence.
   - There is no Salesforce certification.
 

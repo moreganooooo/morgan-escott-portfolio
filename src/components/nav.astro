@@ -2,7 +2,7 @@
 import Starburst from '../assets/starburst.svg';
 import home from '../data/home.json';
 const root = Astro.url.pathname === '/home/' || Astro.url.pathname === '/home' ? '' : '/home/';
-const isHome = Astro.url.pathname === '/home/' || Astro.url.pathname === '/home';
+const isHome = Astro.url.pathname === '/home/' || Astro.url.pathname === '/home' || Astro.url.pathname.startsWith('/sequence-preview');
 const isResume = Astro.url.pathname.startsWith('/resume');
 ---
 <header class="masthead">
