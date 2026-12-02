@@ -27,3 +27,4 @@ Thumbs.db
 
 # Impeccable local cache
 .impeccable/hook.cache.json
+.impeccable/work-inventory.md
