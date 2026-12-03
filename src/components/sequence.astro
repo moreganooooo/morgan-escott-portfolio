@@ -5,12 +5,50 @@
 import { Image, getImage } from 'astro:assets';
 import glow from '../../assets/plates/ground-glow.png';
 import strategyPlate from '../../assets/plates/strategy-plate.png';
+import moodboard from '../../assets/plates/strategy-moodboard.png';
+import thankyous from '../../assets/plates/strategy-thankyous.png';
+import tees from '../../assets/plates/strategy-tees.png';
+import ptaDecks from '../../assets/plates/pta-decks.png';
+import System from './sequence-system.astro';
+import ResumeMenu from './resume-menu.astro';
+import home from '../data/home.json';
+import career from '../data/career.json';
+import tech from '../data/tech.json';
+import { linkedin, letters } from '../data/testimonials';
 
 const glowWide = await getImage({ src: glow, width: 3072, format: 'webp', quality: 72 });
 const glowStd = await getImage({ src: glow, width: 1536, format: 'webp', quality: 72 });
 
 const firstNameLogic = '{{#if custom11}}{{custom11}} {{last_name}}{{else}}{{first_name}}{{/if}}';
 const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account.name}}{{/if}}';
+
+const email = 'escott.morgan@gmail.com';
+const replySubject = 'Re: your sequence';
+const mailto = `mailto:${email}?subject=${encodeURIComponent(replySubject)}`;
+const linkedinUrl = home.socials.find((s) => s.name === 'LinkedIn')?.url;
+const githubUrl = home.socials.find((s) => s.name === 'GitHub')?.url;
+
+// Step 5: sequences from the library with verified results (verified_metrics.json).
+const library = [
+  { name: 'Private Mid/High/K-12', season: '18–19', open: '95%', reply: '54%' },
+  { name: 'Engaged: Sent Sample Follow-Up', season: '18–19', open: '91%', reply: '70%' },
+  { name: 'Engaged: Feb Clean-Up', season: '18–19', open: '87%', reply: '27%' },
+  { name: 'HZ Spring 1st Touch', season: '18–19', open: '85%', reply: '39%' },
+  { name: 'Private School Principals 1st Touch', season: '18–19', open: '84%', reply: '19%' },
+  { name: 'PTA Councils', season: '', open: '74%', reply: '22%' },
+  { name: 'January 2022 suite (6 sequences)', season: '21–22', open: '63% avg', reply: '8.7% avg' },
+  { name: 'In Contract', season: '21–22', open: '', reply: '34%' },
+];
+
+// Step 6: every recommendation, as replies in an inbox.
+const initials = (name: string) => name.split(' ').map((w) => w[0]).join('').slice(0, 2);
+const replies = [
+  ...linkedin.map((r) => ({ ...r, tag: 'LinkedIn', paragraphs: [r.quote] })),
+  ...letters.map((r) => ({ ...r, tag: `Letter · ${r.label.match(/\d{4}/)?.[0] ?? ''}`, paragraphs: r.full })),
+];
+
+// Step 7: the sender's history, newest first. The Treering row carries its results.
+const treeringResults = ['$1.5M+ closed-won revenue from deals I sourced; the first SDR in Treering’s history past $1M', '$3M+ in stale, unworked accounts surfaced by a CRM audit (potential value)'];
 ---
 <section
   id="sequence"
@@ -20,10 +58,10 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
 >
   <h2 id="sequence-title" class="sr-only">Morgan’s work, sent as a sequence</h2>
   <ol class="steps">
-    <li class="step step-1">
-      <p class="step-marker"><span class="node" aria-hidden="true">1</span><span class="step-label">Step 1 · Day 0</span></p>
+    <li class="step step-1" id="projects">
+      <p class="step-marker"><span class="node" aria-hidden="true">1</span><span class="step-label"><span>Step 1</span><span class="step-day"><span class="sr-only">, </span>Day 0</span></span></p>
 
-      <article class="email-card" aria-label="Sample email: TreeRing contract objection sequence, email 3">
+      <article class="email-card" data-work aria-label="Sample email: TreeRing contract objection sequence, email 3">
         <header class="email-head">
           <span class="email-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 6.6 8.2 6.4 8.2-6.4"/></svg>
@@ -35,7 +73,7 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
           <p class="email-time">Email 3</p>
         </header>
         <h3 class="email-subject">
-          <span class="sample" data-logic={schoolLogic}>Lincoln Elementary</span>’s yearbook contract
+          <span class="sample" data-field="{{account.custom9}}">Lincoln Elementary</span>’s yearbook contract
         </h3>
         <div class="email-body">
           <p>Hi there <code class="chip" data-logic={firstNameLogic}>{'{{first_name}}'}</code>,</p>
@@ -44,14 +82,24 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
         </div>
       </article>
 
-      <aside class="send-pill" aria-label="Result">
-        <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 2 2.6 9.9c-.7.3-.7 1.3 0 1.6l6.9 2.6L22 2Z"/><path fill="currentColor" d="M22 2 10.3 14.9l2.7 6.6c.3.7 1.3.7 1.6 0L22 2Z"/><path fill="currentColor" opacity=".72" d="m9.5 14.1.8 6.4c.1.6.8.8 1.2.4l1.5-1.8-3.5-5Z"/></svg>
-        <p>In Contract Sequence ·<br />34% reply rate</p>
-      </aside>
+      <div class="step-side">
+        <aside class="send-pill" aria-label="Result">
+          <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 2 2.6 9.9c-.7.3-.7 1.3 0 1.6l6.9 2.6L22 2Z"/><path fill="currentColor" d="M22 2 10.3 14.9l2.7 6.6c.3.7 1.3.7 1.6 0L22 2Z"/><path fill="currentColor" opacity=".72" d="m9.5 14.1.8 6.4c.1.6.8.8 1.2.4l1.5-1.8-3.5-5Z"/></svg>
+          <p>In Contract Sequence ·<br />34% reply rate</p>
+        </aside>
+        <button class="system-toggle" type="button" aria-expanded="true" aria-controls="system-1" hidden><span class="switch" aria-hidden="true"></span>Show the system</button>
+        <a class="step-link" href="/project/contract-objection/">Read the case study <span aria-hidden="true">↗</span></a>
+      </div>
+      <System id="system-1" rows={[
+        { term: 'Merge logic', code: schoolLogic, text: 'If the account has a value in custom9, the email uses it; if not, it falls back to the account name. The greeting does the same with custom11.' },
+        { term: 'When', text: 'March to June 2022. This was Email 3 of 11, after two earlier touches.' },
+        { term: 'Audience', text: 'Schools already under contract with another yearbook publisher.' },
+        { term: 'Result', text: '<em>34% reply rate</em> across the sequence (Outreach #305).' },
+      ]} />
     </li>
 
     <li class="step step-2">
-      <p class="step-marker"><span class="node" aria-hidden="true">2</span><span class="step-label">Step 2 · Day 3</span></p>
+      <p class="step-marker"><span class="node" aria-hidden="true">2</span><span class="step-label"><span>Step 2</span><span class="step-day"><span class="sr-only">, </span>Day 3</span></span></p>
       <div class="enrolled">
         <svg class="enrolled-icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 8.6c1.4 1.3 4.3 2 7.5 2s6.1-.7 7.5-2v3.1c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8V8.6Zm0 6c1.4 1.3 4.3 2 7.5 2s6.1-.7 7.5-2v3.1c0 1.6-3.4 2.8-7.5 2.8s-7.5-1.2-7.5-2.8v-3.1Z"/></svg>
         <label for="track">You’re enrolled in:</label>
@@ -66,7 +114,7 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
     </li>
 
     <li class="step step-3">
-      <p class="step-marker"><span class="node" aria-hidden="true">3</span><span class="step-label">Step 3 · Day 7</span></p>
+      <p class="step-marker"><span class="node" aria-hidden="true">3</span><span class="step-label"><span>Step 3</span><span class="step-day"><span class="sr-only">, </span>Day 7</span></span></p>
       <figure class="work-card">
         <Image
           class="work-plate"
@@ -77,6 +125,267 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
           loading="lazy"
         />
       </figure>
+      <div class="step-copy">
+        <h3 class="step-title">Strategy LLC, from a blank page to a brand</h3>
+        <p class="step-caption">In 2011 the CEO of Element 8 brought me in to build the identity for a new venture, Strategy LLC. I designed the business cards, thank-you cards, branded tees, web drafts and the mood board that set the look.</p>
+      </div>
+      <div class="step-side">
+        <p class="send-pill send-pill-quiet">Element 8 / Strategy LLC ·<br />Brand identity, 2011</p>
+        <button class="system-toggle" type="button" aria-expanded="true" aria-controls="system-3" hidden><span class="switch" aria-hidden="true"></span>Show the system</button>
+      </div>
+      <System id="system-3" rows={[
+        { term: 'Logic', text: '<span class="swatches" aria-hidden="true"><i style="--c:#141414"></i><i style="--c:#f4f4f2"></i><i style="--c:#00a9e6"></i><i style="--c:#8a8a8a"></i><i style="--c:#ffe100"></i></span>One palette (black, white, cyan, gray, yellow), one condensed all-caps wordmark, and black-and-white photography with a single yellow accent, carried onto every piece.' },
+        { term: 'When', text: '2011, while Strategy LLC was a brand-new venture.' },
+        { term: 'Audience', text: 'Clients and prospects meeting Strategy, a new media partnership, for the first time.' },
+        { term: 'Result', text: '“Her design talents consistently impressed clients.” <em>Jason Wilson, CEO, Element 8 / Strategy LLC</em>' },
+      ]} />
+      <ul class="objects" data-work aria-label="More of the Strategy LLC system">
+        <li class="object object-mood">
+          <b class="spec-tag" data-spec aria-hidden="true">Sets the palette and photo style</b>
+          <Image src={moodboard} widths={[652, 1303]} sizes="(min-width: 1536px) 520px, 34vw" alt="Strategy LLC mood board: a black-and-white café portrait under a yellow STRATEGY.NEWMEDIA headline, with the palette swatches black, white, cyan, gray and yellow." loading="lazy" />
+          <span>Mood board</span>
+        </li>
+        <li class="object object-thanks">
+          <b class="spec-tag" data-spec aria-hidden="true">B&amp;W photo, one yellow accent</b>
+          <Image src={thankyous} widths={[558, 1115]} sizes="(min-width: 1536px) 340px, 22vw" alt="Strategy thank-you cards: a yellow-centered flower reading “Thank you.”, a sunflower field reading “Thank you for helping us grow.”, and a charcoal back marked “Powered by Strategy”." loading="lazy" />
+          <span>Thank-you cards</span>
+        </li>
+        <li class="object object-tees">
+          <b class="spec-tag" data-spec aria-hidden="true">Condensed all-caps wordmark</b>
+          <Image src={tees} widths={[475, 949]} sizes="(min-width: 1536px) 290px, 19vw" alt="Black Strategy tees, front and back, with diagonal yellow and cyan stripes and the STRATEGY wordmark." loading="lazy" />
+          <span>Branded tees</span>
+        </li>
+      </ul>
+    </li>
+
+    <li class="step step-4">
+      <p class="step-marker"><span class="node" aria-hidden="true">4</span><span class="step-label"><span>Step 4</span><span class="step-day"><span class="sr-only">, </span>Day 10</span></span></p>
+      <div class="step-copy">
+        <h3 class="step-title">Reaching schools through their PTA councils</h3>
+        <p class="step-caption">Schools kept telling us the yearbook decision was made above them. So I took the pitch up a level: I built the deck delivered to Gwinnett County’s PTA council leaders in Georgia, then turned it into training and sequences for the whole team.</p>
+      </div>
+      <div class="step-side">
+        <aside class="send-pill" aria-label="Result">
+          <svg class="send-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 2 2.6 9.9c-.7.3-.7 1.3 0 1.6l6.9 2.6L22 2Z"/><path fill="currentColor" d="M22 2 10.3 14.9l2.7 6.6c.3.7 1.3.7 1.6 0L22 2Z"/><path fill="currentColor" opacity=".72" d="m9.5 14.1.8 6.4c.1.6.8.8 1.2.4l1.5-1.8-3.5-5Z"/></svg>
+          <p>74% open · 22% reply ·<br />0 opt-outs</p>
+        </aside>
+        <button class="system-toggle" type="button" aria-expanded="true" aria-controls="system-4" hidden><span class="switch" aria-hidden="true"></span>Show the system</button>
+        <a class="step-link" href="/project/district-targeting/">Read the case study <span aria-hidden="true">↗</span></a>
+      </div>
+      <System id="system-4" rows={[
+        { term: 'Logic', text: 'PTA runs in levels: units, councils, districts. Pitch the council and you reach many schools in a single meeting.' },
+        { term: 'When', text: 'August 2019 for the Gwinnett pitch. The training deck and the team’s sequences came after.' },
+        { term: 'Audience', text: 'PTA council leaders, a notoriously hard-to-reach audience. Outreach was paired with Thnks gifting and research in local Facebook groups.' },
+        { term: 'Result', text: '<em>74% open, 7.4% click, 22% reply, 0 opt-outs.</em> Gwinnett led to statewide promotion with the Georgia PTA, and district leads grew enough that Treering created a dedicated district contracts role.' },
+      ]} />
+      <figure class="deck" data-work>
+        <ol class="pta-ladder" data-spec aria-hidden="true">
+          <li>National PTA</li>
+          <li>State PTA</li>
+          <li>Districts &amp; regions</li>
+          <li class="pta-target"><span>PTA councils</span><em>The pitch lands here</em></li>
+          <li class="pta-units"><span>Local units</span><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><em>one meeting, many schools</em></li>
+        </ol>
+        <Image src={ptaDecks} widths={[981, 1962]} sizes="(min-width: 1536px) 900px, 59vw" alt="Three slides fanned out: the Gwinnett PTA Council pitch title, its opening slide “Hello to Gwinnett PTA Council’s Area 1”, and a training slide that maps PTA from National down to the individual unit." loading="lazy" />
+        <figcaption>Gwinnett PTA Council pitch, August 2019, with a slide from the PTA Council outreach training deck.</figcaption>
+      </figure>
+    </li>
+
+    <li class="step step-5">
+      <p class="step-marker"><span class="node" aria-hidden="true">5</span><span class="step-label"><span>Step 5</span><span class="step-day"><span class="sr-only">, </span>Day 14</span></span></p>
+      <div class="step-copy">
+        <h3 class="step-title">A library the whole team could use</h3>
+        <p class="step-caption">I reorganized Treering’s Outreach content into one tagged library: 129 sequences plus 55 SDR persona sequences, with collections, documentation and new-hire training. When we rebuilt the program, all 16 new sequences went through my 14-category QA checklist before launch.</p>
+      </div>
+      <div class="step-side">
+        <p class="send-pill send-pill-quiet">129 sequences ·<br />55 persona sequences</p>
+        <button class="system-toggle" type="button" aria-expanded="true" aria-controls="system-5" hidden><span class="switch" aria-hidden="true"></span>Show the system</button>
+        <a class="step-link" href="/project/">Read the case studies <span aria-hidden="true">↗</span></a>
+      </div>
+      <System id="system-5" rows={[
+        { term: 'Logic', text: 'Collections, tags and documentation on every sequence, plus live and on-demand training for new hires.' },
+        { term: 'When', text: 'Built up over several school years at Treering; the table holds sequences from 2018–19 through 2021–22.' },
+        { term: 'Audience', text: 'The SDR team and every new hire after them. The training reached 20+ teammates.' },
+        { term: 'Result', text: '<em>129 Outreach sequences and 55 persona sequences</em> in one library, and a 14-category QA pass on all 16 rebuilt sequences.' },
+      ]} />
+      <div class="library-row" data-work>
+        <div class="library card">
+          <table>
+            <caption>From the library: sequences with results on file</caption>
+            <thead><tr><th scope="col">Sequence</th><th scope="col">Season</th><th scope="col">Open</th><th scope="col">Reply</th></tr></thead>
+            <tbody>
+              {library.map((row) => (
+                <tr>
+                  <th scope="row">{row.name}</th>
+                  <td>{row.season || <span class="blank" aria-hidden="true">–</span><span class="sr-only">Not recorded</span>}</td>
+                  <td>{row.open || <span class="blank" aria-hidden="true">–</span><span class="sr-only">Not recorded</span>}</td>
+                  <td>{row.reply}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <figure class="qa-gate">
+          <p class="qa-axis qa-axis-x" data-spec aria-hidden="true">14 QA categories <span>→</span></p>
+          <p class="qa-axis qa-axis-y" data-spec aria-hidden="true">16 sequences <span>→</span></p>
+          <div class="qa-grid" role="img" aria-label="A 16 by 14 grid with every cell checked: 16 rebuilt sequences, each passed on all 14 QA categories.">
+            {Array.from({ length: 16 * 14 }, (_, i) => <span style={`--d:${Math.floor(i / 14) + (i % 14)}`} />)}
+          </div>
+          <figcaption><strong>Launch gate.</strong> 16 rebuilt sequences × 14 QA categories, every box checked for personalization logic and brand voice before launch.</figcaption>
+        </figure>
+      </div>
+    </li>
+
+    <li class="step step-6" id="testimonials">
+      <p class="step-marker"><span class="node" aria-hidden="true">6</span><span class="step-label"><span>Step 6</span><span class="step-day"><span class="sr-only">, </span>Day 21</span></span></p>
+      <div class="step-copy">
+        <h3 class="step-title">Replies</h3>
+        <p class="step-caption">What the people I’ve worked for wrote back, in their own words. Open a letter to read all of it.</p>
+      </div>
+      <div class="step-side">
+        <p class="send-pill send-pill-quiet">4 on LinkedIn ·<br />4 letters</p>
+        <button class="system-toggle" type="button" aria-expanded="true" aria-controls="system-6" hidden><span class="switch" aria-hidden="true"></span>Show the system</button>
+      </div>
+      <System id="system-6" rows={[
+        { term: 'Logic', text: 'Every reply is quoted exactly as written, and the letters open in full.' },
+        { term: 'When', text: 'The letters were written between 2007 and 2009, early in my career.' },
+        { term: 'Audience', text: 'You, deciding whether I belong on your team.' },
+        { term: 'Result', text: '<em>4 LinkedIn recommendations and 4 letters</em> from Treering, Strategy LLC, Callahan Creek, Unisource, the Lied Center and the Humane Society.' },
+      ]} />
+      <div class="inbox card" data-work>
+        <p class="inbox-head"><span>Inbox</span><span>{replies.length} replies</span></p>
+        <ul>
+          {replies.map((r) => (
+            <li>
+              <details class="reply">
+                <summary>
+                  <span class="avatar" aria-hidden="true">{initials(r.name)}</span>
+                  <span class="reply-from"><b>{r.name}</b><span>{r.title}</span></span>
+                  <span class="reply-tag">{r.tag}</span>
+                  <span class="reply-preview">“{r.quote}”</span>
+                </summary>
+                <div class="reply-body">{r.paragraphs.map((p) => <p>{p}</p>)}</div>
+              </details>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+
+    <li class="step step-7" id="about">
+      <p class="step-marker"><span class="node" aria-hidden="true">7</span><span class="step-label"><span>Step 7</span><span class="step-day"><span class="sr-only">, </span>Day 30</span></span></p>
+      <div class="step-copy">
+        <h3 class="step-title">Meet the sender</h3>
+        <p class="step-caption">Copy with heart, strategy with style, and the systems that carry both.</p>
+      </div>
+      <div class="step-side">
+        <p class="send-pill send-pill-quiet">Morgan Escott ·<br />Buffalo, NY area</p>
+        <button class="system-toggle" type="button" aria-expanded="true" aria-controls="system-7" hidden><span class="switch" aria-hidden="true"></span>Show the system</button>
+      </div>
+      <System id="system-7" rows={[
+        { term: 'Tools', text: tech.categories.slice(0, 3).map((c) => `<b>${c.title}:</b> ${c.skills.map((s) => s.name).join(', ')}`).join('<br />') },
+        { term: 'More tools', text: tech.categories.slice(3).map((c) => `<b>${c.title}:</b> ${c.skills.map((s) => s.name).join(', ')}`).join('<br />') },
+        { term: 'Looking for', text: 'Individual-contributor roles, remote anywhere in the US or on-site and hybrid near Buffalo, NY. Full-time is my first choice, and I’m happy to talk about contract work too.' },
+        { term: 'Right now', text: 'An ongoing contract recording narrated sales and marketing workflows, while I look for my next role.' },
+      ]} />
+      <article class="sender card" data-work aria-label="About Morgan">
+        <header class="sender-head">
+          <img src="/morgan-profile.webp" alt="Morgan Escott" width="480" height="640" loading="lazy" decoding="async" />
+          <div class="sender-intro">
+            <p set:html={home.introHtml} />
+            <p>I start by asking who the work is for, what matters in their world, and where the current experience makes things harder than it needs to be. Then I connect the insight to the message, the channel and the systems behind it.</p>
+            <div class="sender-links">
+              <a href="/resume/">Résumé page <span aria-hidden="true">↗</span></a>
+              <ResumeMenu variant="link" />
+              {linkedinUrl && <a href={linkedinUrl} target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>}
+            </div>
+          </div>
+        </header>
+        <div class="sender-grid">
+          <section id="career" aria-labelledby="career-title" class="history">
+            <h4 id="career-title">Sender history</h4>
+            <ol>
+              {career.items.map((item) => (
+                <li>
+                  <details>
+                    <summary>
+                      <span class="history-period">{item.period}</span>
+                      <span class="history-role"><b>{item.company}</b><span>{item.role}</span></span>
+                    </summary>
+                    <div class="history-body">
+                      <p>{item.description}</p>
+                      {item.company === 'Treering Yearbooks' && <ul class="history-results">{treeringResults.map((r) => <li>{r}</li>)}</ul>}
+                    </div>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section id="education" aria-labelledby="education-title" class="sender-education">
+            <h4 id="education-title">Education</h4>
+            <ul>
+              {career.education.map((ed) => (
+                <li><b>{ed.credential}</b><span>{ed.institution}</span></li>
+              ))}
+            </ul>
+            <h4>Certifications</h4>
+            <ul>{career.development.map((d) => <li><span>{d}</span></li>)}</ul>
+          </section>
+        </div>
+      </article>
+    </li>
+
+    <li class="step step-final" id="contact">
+      <p class="step-marker">
+        <span class="node node-send" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 2 2.6 9.9c-.7.3-.7 1.3 0 1.6l6.9 2.6L22 2Z"/><path fill="currentColor" d="M22 2 10.3 14.9l2.7 6.6c.3.7 1.3.7 1.6 0L22 2Z"/></svg></span>
+        <span class="step-label">Final step</span>
+      </p>
+      <div class="step-copy">
+        <h3 class="step-title">Reply to Morgan</h3>
+        <p class="step-caption">The last step in a good sequence is a real conversation. Tell me about the role, the team, and the work you need done.</p>
+      </div>
+      <div class="step-side">
+        <button class="system-toggle" type="button" aria-expanded="true" aria-controls="system-final" hidden><span class="switch" aria-hidden="true"></span>Show the system</button>
+      </div>
+      <System id="system-final" rows={[
+        { term: 'Logic', code: `mailto:${email}?subject=${replySubject}` },
+        { term: 'When', text: 'Whenever you’re ready. Your reply comes straight to my inbox.' },
+        { term: 'Audience', text: 'Hiring managers and recruiters for sales ops, marketing, creative and admin roles.' },
+        { term: 'Result', text: 'A conversation, which is what every step above was written to start.' },
+      ]} />
+      <div class="compose card" data-work>
+        <p class="compose-head"><span>New message</span></p>
+        <dl class="compose-fields">
+          <div>
+            <dt>To:</dt>
+            <dd><span class="compose-address sample" data-field={`mailto:${email}`}>{email}</span>
+              <button class="copy-address" type="button" data-copy={email} hidden>Copy address</button>
+              <span class="copy-status" role="status"></span>
+            </dd>
+          </div>
+          <div><dt>Subject:</dt><dd><span class="sample" data-field={`?subject=${replySubject}`}>{replySubject}</span></dd></div>
+        </dl>
+        <div class="compose-actions">
+          <a class="send-button" href={mailto}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M22 2 2.6 9.9c-.7.3-.7 1.3 0 1.6l6.9 2.6L22 2Z"/><path fill="currentColor" d="M22 2 10.3 14.9l2.7 6.6c.3.7 1.3.7 1.6 0L22 2Z"/></svg>
+            Write to Morgan
+          </a>
+          <ResumeMenu />
+          <a class="ghost-button" href="/resume/">Résumé page</a>
+        </div>
+      </div>
+      <footer class="sign-off">
+        <figure>
+          <blockquote>“She’s succeeded whether it was writing to win customers, designing to elicit a ‘wow’ experience, or pulling a team together in a discovery process; Morgan got it done.”</blockquote>
+          <figcaption>Ed Roche · Founding Partner, Strategy LLC</figcaption>
+        </figure>
+        <p class="seq-credits">
+          <span>{home.name} · Buffalo, NY area</span>
+          {linkedinUrl && <a href={linkedinUrl} target="_blank" rel="noopener">LinkedIn ↗</a>}
+          {githubUrl && <a href={githubUrl} target="_blank" rel="noopener">GitHub ↗</a>}
+          <a href="#">Back to top ↑</a>
+        </p>
+      </footer>
     </li>
   </ol>
 </section>
@@ -84,6 +393,8 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
 <style>
   .sequence {
     --u: calc(min(100vw, 1536px) / 1536);
+    /* Type unit: tracks --u at desktop, but never shrinks text below 87.5% of the comp size. */
+    --tu: max(var(--u), .875px);
     --gold: #ffb21a;
     --chip: #ffd23f;
     --card-edge: #ff4fae;
@@ -92,6 +403,7 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
     overflow: hidden;
     color: #fbeefa;
     background: #8a1586 var(--glow) center top / cover no-repeat;
+    --step-gap: calc(150 * var(--u));
     padding-block: calc(53 * var(--u)) calc(120 * var(--u));
   }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -106,6 +418,7 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
     display: grid;
     grid-template-columns: calc(326 * var(--u)) calc(805 * var(--u)) calc(34 * var(--u)) calc(310 * var(--u)) 1fr;
     align-items: start;
+    scroll-margin-top: var(--header);
   }
 
   /* The rail: one connector per step, running from its node to the next node. */
@@ -133,9 +446,9 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
     background: linear-gradient(#ffc93a, #ffb21a);
     box-shadow: 0 0 calc(6 * var(--u)) #ffb21acc, 0 0 calc(16 * var(--u)) #ff7a1a88;
   }
-  .step-3::before {
-    top: calc(183 * var(--u));
-    bottom: calc(-120 * var(--u));
+  .step-3::before, .step-4::before, .step-5::before, .step-6::before, .step-7::before {
+    top: calc(30 * var(--u));
+    bottom: calc(-1 * (var(--step-gap) + 30 * var(--u)));
     left: calc(118.5 * var(--u));
     width: calc(3 * var(--u));
     background: repeating-linear-gradient(#ffc93a 0 calc(10 * var(--u)), transparent 0 calc(18 * var(--u)));
@@ -159,19 +472,25 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
     aspect-ratio: 1;
     border-radius: 50%;
     border: calc(4 * var(--u)) solid #ffd23a;
-    background: radial-gradient(circle, #d8174f 50%, #b8124f);
-    color: #ffd23a;
-    font: 600 calc(26 * var(--u)) / 1 var(--display);
+    background: radial-gradient(circle, #c0123f 50%, #a80f45);
+    color: #ffe27a; /* a touch lighter than the ring so the digit clears 4.5:1 on the red */
+    font: 600 calc(26 * var(--tu)) / 1 var(--display);
     box-shadow: 0 0 calc(6 * var(--u)) #ffe27a, 0 0 calc(18 * var(--u)) #ffa21a, 0 0 calc(40 * var(--u)) #ff4a3a99, inset 0 0 calc(10 * var(--u)) #ff5a2a;
   }
-  .step-1 .node { background: radial-gradient(circle, #ff2a1f 55%, #e40f2f); }
+  .step-1 .node { background: radial-gradient(circle, #c8141c 55%, #b00f2a); }
   .step-label {
     color: #ffd84a;
-    font: 700 calc(17.5 * var(--u)) / 1 var(--display);
+    font: 700 calc(17.5 * var(--tu)) / 1 var(--display);
     letter-spacing: .085em;
     text-transform: uppercase;
     white-space: nowrap;
     text-shadow: 0 0 calc(6 * var(--u)) #ff9a2a66;
+  }
+  .step-label:has(.step-day) { display: grid; gap: calc(7 * var(--u)); }
+  .step-day {
+    font-size: calc(14.5 * var(--tu));
+    font-weight: 600;
+    letter-spacing: .1em;
   }
 
   /* Step 1: the email */
@@ -208,7 +527,7 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
   .email-icon svg { width: 58%; }
   .email-meta {
     margin: calc(2 * var(--u)) 0 0;
-    font: 400 calc(17 * var(--u)) / 1.5 'Inter Variable', Arial, sans-serif;
+    font: 400 calc(17 * var(--tu)) / 1.5 'Inter Variable', Arial, sans-serif;
     color: #cf8fd9;
   }
   .email-meta div { display: flex; gap: .3em; }
@@ -218,20 +537,20 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
   .email-time {
     margin: calc(2 * var(--u)) 0 0 auto;
     color: #cf8fd9;
-    font-size: calc(17 * var(--u));
+    font-size: calc(17 * var(--tu));
     font-weight: 350;
   }
   .email-subject {
     max-width: calc(640 * var(--u));
     margin-top: calc(24 * var(--u));
-    font: 600 calc(43 * var(--u)) / 1.12 var(--display);
+    font: 600 calc(43 * var(--tu)) / 1.12 var(--display);
     letter-spacing: -.02em;
     color: #f9e4f6;
   }
   .email-body {
     margin-top: calc(26 * var(--u));
     max-width: calc(716 * var(--u));
-    font-size: calc(20 * var(--u));
+    font-size: calc(20 * var(--tu));
     line-height: 1.42;
     font-weight: 450;
     color: #fbe9f8;
@@ -250,7 +569,6 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
   }
 
   .send-pill {
-    grid-column: 4;
     display: flex;
     align-items: center;
     gap: calc(18 * var(--u));
@@ -270,7 +588,7 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
     box-sizing: content-box;
     border-right: 1px solid #e5b7e766;
   }
-  .send-pill p { font-size: calc(17 * var(--u)); line-height: 1.38; color: #f6ddf6; }
+  .send-pill p { font-size: calc(17 * var(--tu)); line-height: 1.38; color: #f6ddf6; }
 
   /* Step 2: the branch */
   .step-2 { margin-top: calc(52 * var(--u)); }
@@ -289,7 +607,7 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
     border: 1px solid #d77fd08c;
     background: #7a1276b8;
     color: #f7ddf7;
-    font-size: calc(17 * var(--u));
+    font-size: calc(17 * var(--tu));
   }
   .enrolled-icon { width: calc(24 * var(--u)); padding-right: calc(12 * var(--u)); box-sizing: content-box; border-right: 1px solid #f7ddf75c; color: #f2c6ee; }
   .enrolled label { white-space: nowrap; }
@@ -332,6 +650,631 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
     height: 100%;
     object-fit: cover;
   }
+
+  /* Shared step parts: copy on the left, result + system toggle in the send-pill column. */
+  .step-3::before { top: calc(183 * var(--u)); }
+  .step-4, .step-5, .step-6, .step-7, .step-final { margin-top: var(--step-gap); }
+  .step-side {
+    grid-column: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(16 * var(--u));
+  }
+  .step-1 .step-side { margin-top: calc(15 * var(--u)); }
+  .step-1 .send-pill { margin-top: 0; }
+  .step-copy { grid-column: 2; max-width: calc(760 * var(--u)); }
+  .step-title {
+    color: #fdeaf9;
+    font: 600 calc(40 * var(--tu)) / 1.1 var(--display);
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    text-shadow: 0 calc(2 * var(--u)) calc(14 * var(--u)) #2b0b29b8;
+  }
+  .step-caption {
+    margin-top: calc(14 * var(--u));
+    max-width: 64ch;
+    color: #fbe6f7;
+    font-size: calc(19 * var(--tu));
+    line-height: 1.55;
+    text-shadow: 0 1px calc(10 * var(--u)) #2b0b2999;
+  }
+  .step-3 .step-copy, .step-3 .step-side { margin-top: calc(54 * var(--u)); }
+  .step-3 .step-side { grid-row: 2; }
+  .send-pill-quiet {
+    min-height: calc(64 * var(--u));
+    padding: calc(10 * var(--u)) calc(26 * var(--u));
+    font-size: calc(17 * var(--tu));
+    line-height: 1.38;
+    color: #f6ddf6;
+  }
+  .step > :global(.system) { grid-column: 2 / span 3; }
+
+  .system-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    min-height: calc(52 * var(--u));
+    padding: 0 calc(20 * var(--u)) 0 calc(10 * var(--u));
+    border-radius: 999px;
+    border: 1px solid #ffd23a80;
+    background: #4b1058cc;
+    color: #fff2c4;
+    font: 600 calc(16.5 * var(--tu)) / 1 var(--display);
+    letter-spacing: .01em;
+    cursor: pointer;
+    box-shadow: calc(-3 * var(--u)) calc(4 * var(--u)) calc(14 * var(--u)) #ff2fa840;
+    transition: background-color .25s cubic-bezier(.16, 1, .3, 1), border-color .25s;
+  }
+  .system-toggle:hover { background: #5e1470e6; border-color: #ffd23a; }
+  .system-toggle:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+  .switch {
+    position: relative;
+    flex: none;
+    width: calc(46 * var(--u));
+    height: calc(28 * var(--u));
+    border-radius: 999px;
+    background: #2a0a33;
+    border: 1px solid #ffd23a73;
+    transition: background-color .3s cubic-bezier(.16, 1, .3, 1);
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(4 * var(--u));
+    width: calc(19 * var(--u));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #f3c6ec;
+    translate: 0 -50%;
+    transition: translate .3s cubic-bezier(.16, 1, .3, 1), background-color .3s;
+  }
+  .system-toggle[aria-expanded='true'] .switch { background: #c2561c; border-color: #ffd23a; }
+  .system-toggle[aria-expanded='true'] .switch::after { translate: calc(18 * var(--u)) -50%; background: #ffe866; box-shadow: 0 0 calc(10 * var(--u)) #ffc23a; }
+
+  .step-link {
+    padding-left: calc(6 * var(--u));
+    color: #ffd84a;
+    font: 600 calc(16.5 * var(--tu)) / 1.3 var(--display);
+    text-decoration: underline;
+    text-decoration-color: #ffd84a66;
+    text-underline-offset: .25em;
+  }
+  .step-link:hover { text-decoration-color: #ffd84a; }
+
+  /* Step 1 with the system shown: the merge fields show their real logic. */
+  .sample[data-showing-logic] {
+    padding: 0 calc(10 * var(--u));
+    border-radius: calc(10 * var(--u));
+    border: 1px solid #f0833a66;
+    background: linear-gradient(100deg, #c2561c, #a8421e 45%, #8c3222 80%, #7e2a26);
+    color: #ffe866;
+    font-size: .8em;
+    box-shadow: 0 0 calc(8 * var(--u)) #ff7a1ab3, 0 0 calc(22 * var(--u)) #ff5a1f66;
+  }
+  .chip[data-showing-logic] { display: inline; white-space: normal; -webkit-box-decoration-break: clone; box-decoration-break: clone; font-size: .82em; }
+
+  /* Blueprint mode: what "Show the system" does to the step itself, in view, the moment it's on.
+     The work gets a dashed spec frame and its annotations appear on or beside it. */
+  [data-spec] { display: none; }
+  .step [data-work] { transition: outline-color .35s cubic-bezier(.16, 1, .3, 1), outline-offset .35s cubic-bezier(.16, 1, .3, 1); outline: 1.5px dashed transparent; outline-offset: calc(4 * var(--u)); }
+  .step[data-system-on] [data-work] { outline-color: #ffd23aa6; outline-offset: calc(12 * var(--u)); }
+  .objects[data-work], .deck[data-work], .library-row[data-work] { border-radius: calc(24 * var(--u)); }
+
+  .spec-tag {
+    position: absolute;
+    z-index: 2;
+    top: calc(-6 * var(--u));
+    left: 50%;
+    translate: -50% 0;
+    padding: calc(7 * var(--u)) calc(12 * var(--u));
+    border-radius: 999px;
+    border: 1px solid #ffd23a;
+    background: #2a0a33f2;
+    color: #ffe866;
+    font: 600 calc(14 * var(--tu)) / 1.2 'Inter Variable', Arial, sans-serif;
+    white-space: nowrap;
+    box-shadow: 0 0 calc(14 * var(--u)) #ffc23a59;
+  }
+  .step[data-system-on] .spec-tag { display: block; animation: spec-in .5s cubic-bezier(.16, 1, .3, 1) both; }
+  .step[data-system-on] .object-thanks .spec-tag { animation-delay: .08s; }
+  .step[data-system-on] .object-tees .spec-tag { animation-delay: .16s; }
+
+  /* Step 4: PTA runs in levels; the council is the level that reaches many schools at once. */
+  .pta-ladder {
+    position: absolute;
+    top: calc(40 * var(--u));
+    left: calc(905 * var(--u));
+    width: calc(236 * var(--u));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+  .step[data-system-on] .pta-ladder { display: grid; gap: calc(22 * var(--u)); }
+  .pta-ladder li {
+    position: relative;
+    padding: calc(9 * var(--u)) calc(14 * var(--u));
+    border-radius: calc(12 * var(--u));
+    border: 1px solid #f3d4ef59;
+    background: #2a0a33d9;
+    color: #f3d9f1;
+    font: 500 calc(15 * var(--tu)) / 1.25 'Inter Variable', Arial, sans-serif;
+    animation: spec-in .45s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  .pta-ladder li + li::before {
+    content: '';
+    position: absolute;
+    left: calc(24 * var(--u));
+    top: calc(-23 * var(--u));
+    height: calc(22 * var(--u));
+    border-left: 2px dashed #ffd23a8c;
+  }
+  .pta-ladder li:nth-child(2) { animation-delay: .07s; }
+  .pta-ladder li:nth-child(3) { animation-delay: .14s; }
+  .pta-ladder li:nth-child(4) { animation-delay: .21s; }
+  .pta-ladder li:nth-child(5) { animation-delay: .28s; }
+  .pta-ladder em { display: block; margin-top: calc(3 * var(--u)); font-style: normal; font-size: calc(14.5 * var(--tu)); }
+  .pta-target {
+    border-color: #ffd23a !important;
+    background: linear-gradient(100deg, #c2561c, #8c3222) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    box-shadow: 0 0 calc(10 * var(--u)) #ff7a1ab3, 0 0 calc(26 * var(--u)) #ff5a1f66;
+  }
+  .pta-target em { color: #ffe866; }
+  .pta-units i {
+    display: inline-block;
+    width: calc(13 * var(--u));
+    aspect-ratio: 1;
+    margin: calc(8 * var(--u)) calc(5 * var(--u)) 0 0;
+    border-radius: calc(3 * var(--u));
+    background: #ffd23a;
+  }
+  .pta-units span { display: block; }
+  .pta-units em { color: #e7b6ef; }
+
+  /* Step 5: the launch gate re-runs its checks, with its axes labelled. */
+  .qa-axis {
+    position: absolute;
+    margin: 0;
+    color: #ffe866;
+    font: 600 calc(14 * var(--tu)) / 1 'Inter Variable', Arial, sans-serif;
+    letter-spacing: .02em;
+    white-space: nowrap;
+  }
+  .step[data-system-on] .qa-axis { display: block; animation: spec-in .45s cubic-bezier(.16, 1, .3, 1) both; }
+  .qa-axis-x { top: calc(-22 * var(--u)); left: calc(16 * var(--u)); }
+  .qa-axis-y { top: calc(16 * var(--u)); left: calc(-8 * var(--u)); transform-origin: left top; rotate: 90deg; translate: 0 0; }
+  .step[data-system-on] .qa-grid span { animation: qa-check .5s cubic-bezier(.16, 1, .3, 1) calc(var(--d) * 28ms) both; }
+  .step[data-system-on] .library td:last-child { color: #ffe866; background: #ffd23a14; }
+
+  /* Step 6: every source labelled. */
+  .step-6[data-system-on] .reply-tag { color: #ffe866; }
+
+  @keyframes spec-in { from { opacity: 0; translate: var(--spec-x, 0) calc(8 * var(--u)); } }
+  .spec-tag { --spec-x: -50%; }
+  @keyframes qa-check {
+    0% { background: #2a0a33; box-shadow: inset 0 0 0 1px #ffd23a59; }
+    55% { background: #ffe866; box-shadow: 0 0 calc(10 * var(--u)) #ffc23a; }
+    100% { background: #ffd23a; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step[data-system-on] :is(.spec-tag, .pta-ladder li, .qa-axis, .qa-grid span) { animation: none; }
+    .step [data-work] { transition: none; }
+  }
+
+  /* Cards share the email card's glass and lower-left magenta glow. */
+  .card {
+    border-radius: calc(24 * var(--u));
+    border: 1px solid #ff5fc0b3;
+    background: linear-gradient(160deg, #4a1252eb, #3a0d45f0);
+    box-shadow: calc(-3 * var(--u)) calc(4 * var(--u)) calc(8 * var(--u)) #ff5fc099, calc(-16 * var(--u)) calc(20 * var(--u)) calc(40 * var(--u)) #ff2fa8a6, calc(-36 * var(--u)) calc(44 * var(--u)) calc(100 * var(--u)) #ff1f9a66;
+    color: #fbe9f8;
+  }
+
+  /* Step 3: more of the Strategy system laid out on the ground */
+  .objects {
+    grid-column: 2 / span 3;
+    display: grid;
+    grid-template-columns: 1.55fr 1fr .9fr;
+    align-items: end;
+    gap: calc(30 * var(--u));
+    list-style: none;
+    margin: calc(34 * var(--u)) 0 0;
+    padding: 0;
+  }
+  .object { position: relative; display: grid; justify-items: center; gap: calc(6 * var(--u)); }
+  .object img { width: 100%; height: auto; }
+  .object span {
+    margin-top: calc(-8 * var(--u));
+    color: #ffd84a;
+    font: 700 calc(14 * var(--tu)) / 1 var(--display);
+    letter-spacing: .085em;
+    text-transform: uppercase;
+  }
+
+  /* Step 4: the decks */
+  .deck { position: relative; grid-column: 2 / span 3; margin: calc(30 * var(--u)) 0 0; }
+  .deck img { display: block; width: calc(900 * var(--u)); height: auto; margin-left: calc(-20 * var(--u)); }
+  .deck figcaption { max-width: 62ch; }
+  .deck figcaption, .qa-gate figcaption {
+    margin-top: calc(6 * var(--u));
+    color: #f3d4ef;
+    font-size: calc(16 * var(--tu));
+    line-height: 1.5;
+  }
+  .step-4 .step-side, .step-5 .step-side, .step-6 .step-side, .step-7 .step-side, .step-final .step-side { margin-top: calc(4 * var(--u)); }
+
+  /* Step 5: the library and its launch gate */
+  .library-row {
+    grid-column: 2 / span 3;
+    display: grid;
+    grid-template-columns: calc(805 * var(--u)) calc(310 * var(--u));
+    column-gap: calc(34 * var(--u));
+    align-items: start;
+    margin-top: calc(34 * var(--u));
+  }
+  .library { padding: calc(26 * var(--u)) calc(34 * var(--u)) calc(18 * var(--u)); }
+  .library table { width: 100%; border-collapse: collapse; font-size: calc(17 * var(--tu)); font-variant-numeric: tabular-nums; }
+  .library caption {
+    padding-bottom: calc(16 * var(--u));
+    border-bottom: calc(2 * var(--u)) solid #c84bd4;
+    color: #cf8fd9;
+    text-align: left;
+    font-size: calc(16 * var(--tu));
+  }
+  .library thead th {
+    padding: calc(14 * var(--u)) 0 calc(8 * var(--u));
+    color: #cf8fd9;
+    font: 500 calc(14 * var(--tu)) / 1 'Inter Variable', Arial, sans-serif;
+    text-align: right;
+  }
+  .library thead th:first-child { text-align: left; }
+  .library tbody th { padding: calc(11 * var(--u)) calc(16 * var(--u)) calc(11 * var(--u)) 0; font-weight: 500; text-align: left; color: #fbe9f8; }
+  .library td { padding: calc(11 * var(--u)) 0 calc(11 * var(--u)) calc(16 * var(--u)); text-align: right; color: #e7b6ef; white-space: nowrap; }
+  .library td:last-child { color: #ffe866; font-weight: 600; }
+  .library tbody tr + tr > * { border-top: 1px solid #c84bd440; }
+  .blank { color: #cf8fd9; }
+
+  .qa-gate { position: relative; margin: 0; }
+  .qa-grid {
+    display: grid;
+    grid-template-columns: repeat(14, 1fr);
+    gap: calc(5 * var(--u));
+    padding: calc(18 * var(--u));
+    border-radius: calc(20 * var(--u));
+    border: 1px solid #ffd23a59;
+    background: #2a0a33e0;
+  }
+  .qa-grid span {
+    aspect-ratio: 1;
+    border-radius: calc(4 * var(--u));
+    background: #ffd23a;
+    box-shadow: 0 0 calc(5 * var(--u)) #ff9a0a99;
+  }
+  .qa-gate strong { color: #ffd84a; font-weight: 600; }
+  .qa-gate figcaption { margin-top: calc(14 * var(--u)); }
+
+  /* Step 6: replies */
+  .inbox { grid-column: 2 / span 3; margin-top: calc(18 * var(--u)); padding: calc(10 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u)); }
+  .step-6 > .inbox:first-of-type { margin-top: calc(34 * var(--u)); }
+  .inbox-head {
+    display: flex;
+    justify-content: space-between;
+    padding: calc(14 * var(--u)) calc(20 * var(--u)) calc(16 * var(--u));
+    border-bottom: calc(2 * var(--u)) solid #c84bd4;
+    color: #cf8fd9;
+    font-size: calc(16 * var(--tu));
+  }
+  .inbox-head span:first-child { color: #f9e4f6; font: 600 calc(20 * var(--tu)) / 1 var(--display); }
+  .inbox ul { list-style: none; margin: 0; padding: 0; }
+  .inbox li + li { border-top: 1px solid #c84bd440; }
+  .reply summary {
+    display: grid;
+    grid-template-columns: calc(48 * var(--u)) calc(300 * var(--u)) 1fr auto;
+    align-items: center;
+    column-gap: calc(18 * var(--u));
+    padding: calc(14 * var(--u)) calc(20 * var(--u));
+    border-radius: calc(14 * var(--u));
+    cursor: pointer;
+    list-style: none;
+  }
+  .reply summary::-webkit-details-marker { display: none; }
+  .reply summary:hover { background: #ff5fc014; }
+  .reply summary:focus-visible { outline: 3px solid #ffd23f; outline-offset: -3px; }
+  .avatar {
+    display: grid;
+    place-items: center;
+    width: calc(48 * var(--u));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #7a2a86;
+    border: 1px solid #d48fd8;
+    color: #ffe866;
+    font: 600 calc(17 * var(--tu)) / 1 var(--display);
+  }
+  .reply-from { display: grid; gap: calc(3 * var(--u)); font-size: calc(16 * var(--tu)); line-height: 1.4; }
+  .reply-from b { color: #fbe9f8; font-weight: 600; font-size: calc(17 * var(--tu)); }
+  .reply-from span { color: #cf8fd9; }
+  .reply-preview {
+    grid-column: 3;
+    grid-row: 1;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    color: #f0cfee;
+    font-size: calc(16.5 * var(--tu));
+    line-height: 1.45;
+  }
+  .reply-tag {
+    grid-column: 4;
+    grid-row: 1;
+    color: #cf8fd9;
+    font-size: calc(14.5 * var(--tu));
+    white-space: nowrap;
+  }
+  .reply[open] .reply-preview { -webkit-line-clamp: unset; color: #ffe866; }
+  .reply[open] summary { background: #ff5fc01a; }
+  .reply-body {
+    padding: calc(8 * var(--u)) calc(20 * var(--u)) calc(20 * var(--u)) calc(386 * var(--u));
+    color: #fbe9f8;
+    font-size: calc(17 * var(--tu));
+    line-height: 1.6;
+    max-width: calc(1080 * var(--u));
+  }
+  .reply-body p + p { margin-top: calc(12 * var(--u)); }
+
+  /* Step 7: the sender */
+  .sender { grid-column: 2 / span 3; margin-top: calc(34 * var(--u)); padding: calc(34 * var(--u)) calc(42 * var(--u)) calc(38 * var(--u)); }
+  .sender-head {
+    display: grid;
+    grid-template-columns: calc(210 * var(--u)) 1fr;
+    gap: calc(38 * var(--u));
+    padding-bottom: calc(30 * var(--u));
+    border-bottom: calc(2 * var(--u)) solid #c84bd4;
+  }
+  .sender-head img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: calc(18 * var(--u));
+    border: 1px solid #d48fd8;
+    box-shadow: calc(-8 * var(--u)) calc(12 * var(--u)) calc(30 * var(--u)) #16031c99;
+  }
+  .sender-intro { max-width: 62ch; font-size: calc(18.5 * var(--tu)); line-height: 1.6; }
+  .sender-intro p + p { margin-top: calc(14 * var(--u)); }
+  .sender-intro :global(strong) { color: #ffe866; font-weight: 600; }
+  .sender-links { display: flex; flex-wrap: wrap; gap: calc(26 * var(--u)); margin-top: calc(22 * var(--u)) !important; }
+  .sender-links a, .seq-credits a {
+    color: #ffd84a;
+    font: 600 calc(16.5 * var(--tu)) / 1.3 var(--display);
+    text-decoration: underline;
+    text-decoration-color: #ffd84a66;
+    text-underline-offset: .25em;
+  }
+  .sender-links a:hover, .seq-credits a:hover { text-decoration-color: #ffd84a; }
+  .sender-grid {
+    display: grid;
+    grid-template-columns: 1fr calc(330 * var(--u));
+    gap: calc(48 * var(--u));
+    padding-top: calc(26 * var(--u));
+  }
+  .sender h4 {
+    color: #ffd84a;
+    font: 700 calc(14 * var(--tu)) / 1 var(--display);
+    letter-spacing: .085em;
+    text-transform: uppercase;
+  }
+  .history { scroll-margin-top: var(--header); }
+  .history ol { list-style: none; margin: calc(12 * var(--u)) 0 0; padding: 0; }
+  .history li + li { border-top: 1px solid #c84bd440; }
+  .history summary {
+    display: grid;
+    grid-template-columns: calc(200 * var(--u)) 1fr;
+    gap: calc(20 * var(--u));
+    align-items: baseline;
+    padding: calc(12 * var(--u)) calc(8 * var(--u));
+    border-radius: calc(10 * var(--u));
+    cursor: pointer;
+    list-style: none;
+  }
+  .history summary::-webkit-details-marker { display: none; }
+  .history summary { position: relative; padding-right: calc(36 * var(--u)); }
+  .history summary::after {
+    content: '';
+    position: absolute;
+    right: calc(12 * var(--u));
+    top: calc(19 * var(--u));
+    width: calc(8 * var(--u));
+    aspect-ratio: 1;
+    border-right: 2px solid #ffd84a;
+    border-bottom: 2px solid #ffd84a;
+    rotate: 45deg;
+    transition: rotate .25s cubic-bezier(.16, 1, .3, 1);
+  }
+  .history details[open] summary::after { rotate: 225deg; top: calc(23 * var(--u)); }
+  .history summary:hover { background: #ff5fc014; }
+  .history summary:focus-visible { outline: 3px solid #ffd23f; outline-offset: -3px; }
+  .history-period { color: #cf8fd9; font-size: calc(15 * var(--tu)); font-variant-numeric: tabular-nums; }
+  .history-role { display: flex; flex-wrap: wrap; column-gap: calc(12 * var(--u)); font-size: calc(17 * var(--tu)); line-height: 1.4; }
+  .history-role b { color: #fbe9f8; font-weight: 600; }
+  .history-role span { color: #e7b6ef; }
+  .history-body { padding: calc(4 * var(--u)) calc(8 * var(--u)) calc(16 * var(--u)) calc(228 * var(--u)); font-size: calc(16.5 * var(--tu)); line-height: 1.6; color: #f3d9f1; }
+  .history-results { margin: calc(10 * var(--u)) 0 0; padding-left: 1.1em; color: #ffe866; }
+  .history-results li + li { border: 0; margin-top: calc(4 * var(--u)); }
+  .sender-education { scroll-margin-top: var(--header); }
+  .sender-education ul { list-style: none; margin: calc(12 * var(--u)) 0 calc(28 * var(--u)); padding: 0; display: grid; gap: calc(14 * var(--u)); }
+  .sender-education li { display: grid; gap: calc(2 * var(--u)); font-size: calc(16 * var(--tu)); line-height: 1.45; }
+  .sender-education b { color: #fbe9f8; font-weight: 600; }
+  .sender-education span { color: #e7b6ef; }
+
+  /* Final step: the reply */
+  .node-send { background: radial-gradient(circle, #c8141c 55%, #b00f2a); }
+  .node-send svg { width: 46%; translate: -4% 4%; }
+  .compose { grid-column: 2; margin-top: calc(34 * var(--u)); padding: calc(10 * var(--u)) calc(34 * var(--u)) calc(34 * var(--u)); }
+  .compose-head {
+    padding: calc(16 * var(--u)) 0;
+    border-bottom: calc(2 * var(--u)) solid #c84bd4;
+    color: #f9e4f6;
+    font: 600 calc(20 * var(--tu)) / 1 var(--display);
+  }
+  .compose-fields { margin: 0; font-size: calc(18 * var(--tu)); }
+  .compose-fields div {
+    display: flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    min-height: calc(64 * var(--u));
+    border-bottom: 1px solid #c84bd440;
+  }
+  .compose-fields dt { width: calc(84 * var(--u)); color: #cf8fd9; font-family: 'Inter Variable', Arial, sans-serif; }
+  .compose-fields dd { display: flex; flex-wrap: wrap; align-items: center; gap: calc(14 * var(--u)); margin: 0; color: #fbe9f8; font: 500 1em/1.3 'Inter Variable', Arial, sans-serif; }
+  .compose-address { color: #ffe866; }
+  .copy-address {
+    padding: calc(6 * var(--u)) calc(14 * var(--u));
+    border-radius: 999px;
+    border: 1px solid #ffd23a80;
+    background: transparent;
+    color: #fff2c4;
+    font: 600 calc(14.5 * var(--tu)) / 1.2 var(--display);
+    cursor: pointer;
+  }
+  .copy-address:hover { border-color: #ffd23a; background: #ffd23a1a; }
+  .copy-address:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
+  .copy-status { color: #ffe866; font-size: calc(15 * var(--tu)); }
+  .compose-actions { display: flex; flex-wrap: wrap; align-items: center; gap: calc(16 * var(--u)); margin-top: calc(30 * var(--u)); }
+  .send-button {
+    display: inline-flex;
+    align-items: center;
+    gap: calc(12 * var(--u));
+    min-height: calc(60 * var(--u));
+    padding: 0 calc(30 * var(--u)) 0 calc(24 * var(--u));
+    border-radius: 999px;
+    background: #ffd23a;
+    color: #3a0d45;
+    font: 700 calc(19 * var(--tu)) / 1 var(--display);
+    box-shadow: calc(-4 * var(--u)) calc(6 * var(--u)) calc(16 * var(--u)) #ff2fa877, 0 0 calc(18 * var(--u)) #ffb21a66;
+    transition: background-color .25s cubic-bezier(.16, 1, .3, 1);
+  }
+  .send-button svg { width: calc(24 * var(--u)); }
+  .send-button:hover { background: #ffe35e; }
+  .send-button:focus-visible, .ghost-button:focus-visible { outline: 3px solid #ffe866; outline-offset: 4px; }
+  .ghost-button {
+    display: inline-flex;
+    align-items: center;
+    min-height: calc(60 * var(--u));
+    padding: 0 calc(24 * var(--u));
+    border-radius: 999px;
+    border: 1px solid #ffd23a80;
+    color: #fff2c4;
+    font: 600 calc(17 * var(--tu)) / 1 var(--display);
+  }
+  .ghost-button:hover { border-color: #ffd23a; background: #ffd23a14; }
+  .sender-links a:focus-visible { outline: 3px solid #ffe866; outline-offset: 4px; }
+
+  .sign-off { grid-column: 2 / span 3; margin-top: calc(110 * var(--u)); }
+  .sign-off blockquote {
+    max-width: calc(900 * var(--u));
+    margin: 0;
+    color: #fdeaf9;
+    font: 500 calc(30 * var(--tu)) / 1.3 var(--display);
+    letter-spacing: -.015em;
+    text-wrap: balance;
+    text-shadow: 0 calc(2 * var(--u)) calc(14 * var(--u)) #2b0b29b8;
+  }
+  .sign-off figcaption { margin-top: calc(14 * var(--u)); color: #f3d4ef; font-size: calc(16 * var(--tu)); }
+  .seq-credits {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(26 * var(--u));
+    margin-top: calc(70 * var(--u));
+    padding-top: calc(22 * var(--u));
+    border-top: 1px solid #f3d4ef40;
+    color: #f3d4ef;
+    font-size: calc(15 * var(--tu));
+  }
+  .seq-credits span { margin-right: auto; }
+
+  /* Narrow screens: one column beside a slim rail. Spacing keeps scaling (against a 760px comp,
+     capped at desktop size); type is held up by --tu; everything wide reflows to the column. */
+  @media (max-width: 899.98px) {
+    .sequence { --u: min(calc(100vw / 760), 1px); --step-gap: 72px; padding-inline: 14px 18px; }
+    .steps { width: 100%; }
+    .step { grid-template-columns: 52px minmax(0, 1fr); row-gap: 16px; }
+    .step > *, .step > :global(.system) { grid-column: 2 !important; grid-row: auto !important; }
+    .step > .step-marker { grid-column: 1 / -1 !important; }
+    .step-marker, .step-1 .step-marker, .step-3 .step-marker { margin-top: 0; padding-left: 4px; gap: 14px; }
+    .node { width: 44px; border-width: 3px; font-size: 20px; }
+    .step-2 .step-label, .step-3 .step-label { top: 0; }
+    .step-2, .step-3 { margin-top: var(--step-gap); }
+    .step::before,
+    .step-1::before, .step-2::before,
+    .step-3::before, .step-4::before, .step-5::before, .step-6::before, .step-7::before {
+      top: 52px;
+      bottom: calc(-1 * var(--step-gap) - 2px);
+      left: 24.5px;
+      width: 3px;
+    }
+    .step-1::before { left: 23.5px; width: 5px; }
+
+    .step-title { font-size: clamp(26px, 6.6vw, 34px); }
+    .step-caption { font-size: 16.5px; }
+    .step-copy, .step-3 .step-copy, .step-3 .step-side { margin-top: 0; }
+    .step-side, .step-1 .step-side { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 12px; margin-top: 0; }
+    .send-pill { margin-top: 0; }
+
+    .email-card { min-height: 0; padding: 20px 18px 24px; }
+    .email-head { flex-wrap: wrap; gap: 12px; }
+    .email-icon { width: 40px; }
+    .email-subject { max-width: none; font-size: clamp(24px, 6vw, 32px); }
+    .email-body { font-size: 16.5px; }
+
+    .enrolled { flex-wrap: wrap; max-width: 100%; }
+    .work-card { width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0; }
+    .work-plate { object-position: 44% center; }
+
+    .objects { grid-template-columns: 1fr 1fr; gap: 34px 16px; }
+    .object-mood { grid-column: 1 / -1; }
+    .spec-tag { white-space: normal; width: max-content; max-width: 92%; text-align: center; font-size: 12.5px; }
+
+    .deck img { width: 100%; margin-left: 0; }
+    .pta-ladder { position: static; width: auto; margin-top: 22px; }
+
+    .library-row { grid-template-columns: minmax(0, 1fr); row-gap: 44px; }
+    .library { padding: 18px 14px 12px; overflow-x: auto; }
+    .library table { font-size: 15px; }
+    .library td { white-space: normal; }
+    .qa-gate { max-width: 340px; margin-left: 14px; }
+
+    .inbox { padding: 6px; }
+    .inbox-head { padding: 12px 12px 14px; }
+    .reply summary { grid-template-columns: 40px minmax(0, 1fr) auto; row-gap: 8px; padding: 12px; }
+    .avatar { width: 40px; }
+    .reply-preview { grid-column: 1 / -1; grid-row: 2; }
+    .reply-tag { grid-column: 3; }
+    .reply-body { padding: 4px 12px 16px; max-width: none; }
+
+    .sender { padding: 22px 18px; }
+    .sender-head { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    .sender-head img { width: 140px; }
+    .sender-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .history summary { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+    .history-body { padding: 4px 8px 16px; }
+
+    .compose { padding: 6px 18px 22px; }
+    .compose-fields div { flex-wrap: wrap; min-height: 0; padding-block: 12px; }
+    .compose-fields dt { width: 64px; }
+    .sign-off { margin-top: 70px; }
+    .sign-off blockquote { font-size: clamp(21px, 5.4vw, 26px); }
+  }
+  /* Phones: the table keeps Sequence, Open and Reply; Season is the column that can go. */
+  @media (max-width: 519.98px) {
+    .library tr > :nth-child(2) { display: none; }
+  }
 </style>
 
 <script>
@@ -348,4 +1291,82 @@ const schoolLogic = '{{#if account.custom9}}{{account.custom9}}{{else}}{{account
       document.documentElement.toggleAttribute('data-motion-paused', paused);
     });
   }
+
+  // Show the system: panels render open so they read without JavaScript. Once this runs, each
+  // folds behind its step's toggle. Turning one on puts the step in blueprint mode: the panel opens
+  // directly under the toggle's row, the work gets a dashed spec frame and its annotations (merge
+  // logic, spec tags, the PTA ladder, the QA axes), and the page nudges the panel into view if it
+  // opened off-screen.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const setSystem = (toggle: HTMLButtonElement, open: boolean, reveal = false) => {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls') ?? '');
+    if (!panel) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.lastChild!.textContent = open ? 'Hide the system' : 'Show the system';
+    panel.hidden = !open;
+    const step = toggle.closest('.step');
+    step?.toggleAttribute('data-system-on', open);
+    if (open && reveal) {
+      requestAnimationFrame(() => {
+        const box = panel.getBoundingClientRect();
+        if (box.top < 0 || box.top > window.innerHeight * 0.72) {
+          panel.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+        }
+      });
+    }
+    step?.querySelectorAll<HTMLElement>('[data-logic], [data-field]').forEach((field) => {
+      field.dataset.sample ??= field.textContent ?? '';
+      field.textContent = open ? (field.dataset.logic ?? field.dataset.field!) : field.dataset.sample;
+      field.toggleAttribute('data-showing-logic', open);
+    });
+  };
+  document.querySelectorAll<HTMLButtonElement>('.system-toggle').forEach((toggle) => {
+    toggle.hidden = false;
+    setSystem(toggle, false);
+    toggle.addEventListener('click', () => setSystem(toggle, toggle.getAttribute('aria-expanded') !== 'true', true));
+  });
+
+  // Résumé menus follow the enrolled track: with a track picked, the label names it and that
+  // version moves to the top of the list, marked. Menus close on Escape and on an outside click.
+  const trackSelect = document.querySelector<HTMLSelectElement>('#track');
+  const trackNames: Record<string, string> = { 'sales-ops': 'Sales Ops', marketing: 'Marketing', creative: 'Creative', admin: 'Admin' };
+  const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-resume-menu]')];
+  const syncResumes = () => {
+    const track = trackSelect?.value ?? 'mixed';
+    for (const menu of menus) {
+      const label = menu.querySelector<HTMLElement>('[data-resume-label]');
+      if (label) label.textContent = track in trackNames ? `Download résumé · ${trackNames[track]}` : 'Download résumé';
+      const list = menu.querySelector('ul');
+      list?.querySelectorAll<HTMLLIElement>('[data-resume]').forEach((item) => {
+        const mine = item.dataset.resume === track;
+        item.querySelector<HTMLElement>('.resume-menu-mark')!.hidden = !mine;
+        if (mine) list.prepend(item);
+      });
+    }
+  };
+  trackSelect?.addEventListener('change', syncResumes);
+  syncResumes();
+  document.addEventListener('click', (event) => {
+    for (const menu of menus) if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    for (const menu of menus) if (menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+  });
+
+  // Final step: copy the address, and say so.
+  document.querySelectorAll<HTMLButtonElement>('.copy-address').forEach((button) => {
+    if (!navigator.clipboard) return;
+    button.hidden = false;
+    const status = button.parentElement?.querySelector<HTMLElement>('.copy-status');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        if (status) status.textContent = 'Copied.';
+      } catch {
+        if (status) status.textContent = 'Couldn’t copy. Select the address instead.';
+      }
+      window.setTimeout(() => { if (status) status.textContent = ''; }, 4000);
+    });
+  });
 </script>

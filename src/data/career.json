@@ -3,10 +3,12 @@
         {
             "company": "Mercor",
             "role": "Sales & Marketing Expert",
-            "period": "Aug 2025",
-            "type": "Short-term contract · Remote",
-            "description": "Designed an adversarial EdTech prospecting challenge to test a frontier AI model. Researched K–12 technology adoption and district characteristics, built and solved the challenge as an answer key, and wrote a detailed reviewer rubric. Tested the prompt and rubric in a custom Airtable interface and documented model performance.",
+            "period": "Aug 2025; Nov 2026 – present",
+            "type": "Ongoing contract · Remote",
+            "description": "Currently recording narrated screen workflows of real sales and marketing work, explaining what each step does, where it happens and why, to train AI models on real-world digital work. Earlier, designed an adversarial EdTech prospecting challenge to test a frontier AI model: researched K–12 technology adoption and district characteristics, built and solved the challenge as an answer key, wrote a detailed reviewer rubric, then tested the prompt and rubric in a custom Airtable interface and documented model performance.",
             "skills": [
+                "AI training data",
+                "Workflow narration",
                 "EdTech research",
                 "Challenge design",
                 "Evaluation rubrics",

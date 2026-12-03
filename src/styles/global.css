@@ -41,7 +41,7 @@ nav { gap: clamp(.75rem, 2.5vw, 2.4rem); font-size: clamp(.95rem, 1.12vw, 1.075r
 nav a { color: var(--nav-gold); padding-block: .5rem; }
 nav a:hover, .inline-links a:hover, nav a[aria-current="location"] { text-decoration: underline; text-underline-offset: .24em; }
 nav a[aria-current="location"] { color: var(--paper); }
-nav .nav-contact { color: var(--nav-gold); border: 1px solid currentColor; border-radius: 2rem; padding: .3em .9em; }
+nav .nav-contact { color: var(--nav-gold); border: 1px solid currentColor; border-radius: 2rem; padding: .3em .9em; white-space: nowrap; }
 .nav-motion-control { border: 1px solid #ffffff3d; border-radius: 2rem; padding: .28em .75em; background: transparent; color: var(--paper); font: inherit; font-size: .9rem; padding: .42em 1em; border-color: #ffffff59; cursor: pointer; white-space: nowrap; }
 .nav-motion-control:hover, .nav-motion-control:focus-visible { color: var(--hero-orange); text-decoration: underline; text-underline-offset: .24em; }
 .intro { position: relative; isolation: isolate; display: grid; place-items: center; min-height: 100svh; padding: 3rem 5vw 5rem; background: var(--gold); color: var(--rose); overflow: hidden; }
@@ -212,8 +212,9 @@ nav .nav-contact { color: var(--nav-gold); border: 1px solid currentColor; borde
 .marquee-group span { padding-right: 1.2em; }
 .marquee-control { float: right; position: relative; z-index: 1; background: var(--plum); color: white; padding: .5em; border-radius: 50%; margin: .45rem; }
 @media (prefers-reduced-motion: no-preference) {
-  .build-word::before { transition: height .35s cubic-bezier(.74,.22,.26,.96), bottom .35s cubic-bezier(.74,.22,.26,.96); }
-  .build-word:hover::before { height: 100%; bottom: .055em; }
+  /* Grow the marker with transform rather than height so the hover never triggers layout. */
+  .build-word::before { transform-origin: bottom; transition: transform .35s cubic-bezier(.74,.22,.26,.96); }
+  .build-word:hover::before { transform: translateY(-.055em) scaleY(5); }
   .beautiful-word::after { transition: transform 1s cubic-bezier(.74,.22,.26,.96); }
   .hero-actions path { d: var(--from); transition: d .4s cubic-bezier(.65,0,.35,1); }
   .hero-actions a:is(:hover,:focus-visible) path { d: var(--to); }
